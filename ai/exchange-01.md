@@ -198,9 +198,53 @@ No tests have been run and nothing has been approved; the acceptance criteria ar
 
 ### Response to Prompt 2
 
-The agent's final chat reply to Prompt 2 was written after this file was saved, so it could not be copied here in the same response. It must be pasted below from the session transcript before submission. The changes from Prompt 2 are listed under "Changes made".
+The agent's visible chat text is reproduced below in order and without edits. Between these messages the agent ran tool calls: it edited `docs/01_requirements.md`, appended and sorted rows in `docs/requirements.csv`, ran the Python validation script, searched for stale counts, read the exchange and checkpoint templates, wrote `ai/exchange-01.md`, edited `docs/08_checkpoints.md`, and ran a final validation and scan. The response was copied into this file later from the session conversation history.
 
-_(To be pasted from the session transcript.)_
+````markdown
+I'll make the requirement edits first.
+````
+
+````markdown
+Requirements are consistent. Checking for stale counts in the Markdown, then writing the exchange log and checkpoint.
+````
+
+````markdown
+Now the AI exchange record and the checkpoint.
+````
+
+````markdown
+T1 is updated: every functional requirement now has its own user story, and the final validation run found 0 errors. The baseline is still marked as a draft. Nothing in the files claims teacher approval or website tests, and nothing was committed.
+
+**Changed files**
+- [docs/01_requirements.md](docs/01_requirements.md): added US-09, US-10 and AC-17 to AC-20. I also updated the table headings, the traceability table, the iteration 2 backlog and the exit criteria (now "all 20 acceptance criteria"). The old note saying FR-06 and FR-09 had no user story is removed.
+- [docs/requirements.csv](docs/requirements.csv): added 6 rows and sorted all rows by type and ID. The header is unchanged.
+- [ai/exchange-01.md](ai/exchange-01.md): filled in using the existing template.
+  - Both of your prompts are copied word for word.
+  - My complete reply to the first prompt is copied word for word, including the two short progress messages.
+  - It says that my tool calls (file writes and the validation script) are not copied, because the written files are the first version of the two docs.
+  - The follow-up correction is recorded under "Problems found" and "Changes made".
+- [docs/08_checkpoints.md](docs/08_checkpoints.md): Checkpoint 01 now says "Prepared for supervisor review", with approval pending. The feedback and decision fields are left empty.
+
+**Final counts**
+
+| Type | Count | Links |
+|---|---|---|
+| FR | 10 | each has exactly one user story |
+| NFR | 8 | — |
+| US | 10 | US-09 → FR-06, US-10 → FR-09 (both Must, iteration 2) |
+| AC | 20 | 2 per user story, all Given / When / Then |
+
+**Validation results**
+- The CSV header is exact, every row has 6 columns, and the file parses as valid CSV.
+- All IDs are unique and each ID prefix matches its type.
+- Every user story points to an existing FR and every AC points to an existing user story.
+- Every FR has a user story.
+- Priorities are only Must or Should, and iterations are only 1 or 2. No AC is planned before its user story.
+- Every row in the CSV matches the Markdown tables for parent, priority and iteration.
+- There are no `http://` links. A search of `docs/` and `ai/` found no approval claims and no private data.
+
+**One thing you need to do:** in `ai/exchange-01.md`, the section "Response to Prompt 2" has a placeholder. This reply didn't exist yet when I wrote that file, so I couldn't copy it in without making it up. Please paste this message from the session transcript before you submit.
+````
 
 ## Output used
 

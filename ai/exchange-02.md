@@ -263,9 +263,126 @@ I've filled in the content, privacy and ethics document and updated LICENSES.md.
 
 ### Response to Prompt 2
 
-The agent's final chat reply to Prompt 2 was written after this file was saved, so it could not be copied here in the same response. It must be pasted below from the session transcript before submission. The changes from Prompt 2 are listed under "Changes made".
+The agent's visible chat text is reproduced below in order and without edits. Between these messages the agent ran tool calls:
 
-_(To be pasted from the session transcript.)_
+- checked the Vercel demo with `curl`, and checked which image tools and gendered words were present;
+- converted and checked the photo with Pillow, viewed it, and deleted the untracked PNG;
+- edited the T1 files with a Python script;
+- edited `docs/02_content_privacy.md` and rewrote `LICENSES.md`;
+- read the stage values of the exchange templates, and wrote `ai/exchange-02.md`;
+- ran validation scripts and `curl` link checks.
+
+The response was copied into this file later from the session conversation history.
+
+````markdown
+Starting with checks: the Vercel demo link, available image tools, and the gendered wording in T1.
+````
+
+````markdown
+Vercel demo works: HTTPS returns 200 with title "Training Run Monitor", and plain HTTP redirects to HTTPS (308). Pillow is available, so I'll optimize the photo now (and compare quality against the original before deleting anything).
+````
+
+````markdown
+29.8 KB at 600×1065, PSNR 40.5 dB (visually near-lossless). It's a plain `VP8` file with no EXIF, XMP or ICC chunks; the `info` keys are Pillow's defaults, not stored metadata. Visual check:
+````
+
+````markdown
+The WebP looks visually identical to the original. The PNG was never committed (`src/assets/` is untracked), so removing it only deletes the local file.
+````
+
+````markdown
+Now the T1 edits: neutral wording, "Cyberpunk 2077", and marking the open questions that are now answered. IDs and meanings stay the same.
+````
+
+````markdown
+T1 now has no gendered pronouns. Next, the T2 document updates.
+````
+
+````markdown
+Replacing the verification status table and unresolved issues with the updated state:
+````
+
+````markdown
+Now LICENSES.md, with the final image and All Rights Reserved terms:
+````
+
+````markdown
+Before writing the exchange record, I'll check the stage values used in the other exchange templates.
+````
+
+````markdown
+The template's stage values look fixed (planning, implementation, testing, …), so I'll keep `stage: implementation` and explain in the summary that this exchange covers T2.
+````
+
+````markdown
+Now the full revalidation across all changed files.
+````
+
+````markdown
+Console encoding error mid-script; rerunning the rest with UTF-8 output.
+````
+
+````markdown
+One leftover PNG path reference to check, plus "approved-source list", which could be misread as an approval claim.
+````
+
+````markdown
+T2 is finalised. The documents stay marked as a draft, nothing claims approval or tests, and nothing was committed.
+
+**Changed files**
+- [docs/02_content_privacy.md](docs/02_content_privacy.md) (now v0.2): all your decisions are applied in kk, ru and en.
+  - **Projects:** statuses for all three, new "Completed" and demo-link labels, and the Training-Run-Monitor demo link.
+  - **Names:** "Cyberpunk 2077", and the confirmed Russian school name with a draft Kazakh version.
+  - **Subjects:** described as "Selected courses from my Information Systems programme at KBTU", with no claim that they're completed.
+  - **Photo:** ownership and permission recorded.
+  - **Privacy statement and risks:** Vercel added to the privacy statement in all three languages, and a new risk E16 for the external demo.
+- [LICENSES.md](LICENSES.md): All Rights Reserved now covers the original website code and personal content, and it says third-party licences are not overridden. It records the final photo path, size, owner and permission.
+- [docs/01_requirements.md](docs/01_requirements.md) and [docs/requirements.csv](docs/requirements.csv):
+  - Every "his" and "he" is replaced with neutral wording such as "Rauan's" and "the profile".
+  - FR-09 and AC-19 now say "Cyberpunk 2077", and the US-04 wording is now the same in both files.
+  - Questions Q1–Q6 have notes pointing to the T2 answers.
+  - No IDs, priorities, iterations or thresholds changed.
+- [ai/exchange-02.md](ai/exchange-02.md): your T2 prompt and follow-up are copied word for word. My full T2 reply is copied word for word, including all 7 progress messages and the final report.
+- **Images:** `src/assets/profile-photo.webp` is new, and `src/assets/profile-photo.png` is deleted. The PNG was never committed, so it only existed locally.
+
+**Image sizes**
+
+| | Format | Dimensions | Size |
+|---|---|---|---|
+| Original | PNG | 721 × 1280 | 893,397 bytes (about 872 KB) |
+| Optimised | WebP, quality 82 | 600 × 1065 | 29,826 bytes (about 29 KB, 97% smaller) |
+
+I checked the WebP before deleting the PNG:
+- **Quality:** PSNR is 40.5 dB against the resized original, and when I viewed it, it looked identical.
+- **Metadata:** none. The file has no EXIF, XMP or ICC data.
+- **Alt text:** "Portrait photo of Rauan Tuken" still matches.
+
+**Link checks (2026-12-01)**
+
+| URL | Result |
+|---|---|
+| `https://github.com/rauantuken06` | 200, HTTPS. The profile shows no public email. |
+| The three repositories | 200, HTTPS. The GitHub API reports all three as public. |
+| `https://training-run-monitor-gold.vercel.app/` | 200, HTTPS, valid certificate, page title "Training Run Monitor". Plain HTTP redirects to HTTPS (308). |
+
+**Validation results**
+- **Requirements:** 10 FR, 8 NFR, 10 US, 20 AC. The CSV header and columns are valid, all IDs are unique, and the parent links have no errors. Every FR has a user story, and the CSV matches the Markdown tables.
+- **Pronouns:** no gendered pronouns are left in T1.
+- **Content:** all 9 sections and all labels are present in three languages, with no empty cells. Each status label appears in all three languages, and every game reference reads "Cyberpunk 2077".
+- **Links and privacy:** the only URLs are the 5 checked HTTPS links, and no file contains `http://`. There are no emails or ID-like strings.
+- **Files and wording:** no document still points to the old PNG. I reworded two places that said "approved-source list", so the wording can't be read as an approval claim.
+- **Acceptance criteria:** AC-16, NFR-06 and NFR-08 are unchanged.
+
+**Remaining limitations**
+- **InfinityFree check:** whether the host adds its own cookie and JavaScript check can only be tested after the first deployment. It's recorded as a pending check.
+- **Translations:** the Kazakh and Russian texts haven't been reviewed by a native speaker, and the Kazakh school name is a draft.
+- **English school name:** it is still "School-Gymnasium No. 86 named after Gabit Musurepov", which doesn't match the Russian name ("Гимназия", "Мусрепов"). I left it because FR-06 and AC-17 use it. Please confirm whether it should change.
+- **Alyp-Satu:** the GitHub repo description still lists different features than your confirmed text.
+- **Student ID:** check whether your student ID ends up public through the repo name or `submission.json`. Ask your supervisor.
+- **Still open from T1:** the default language and the exact months at ItDevGroup.
+- **Placeholders to fill:** both `ai/exchange-01.md` and `ai/exchange-02.md` have a placeholder for the follow-up response. That's my second reply in each case: the T1 one and this one. Please paste them from the transcript.
+- **Untracked folder:** `src/assets/` now holds only the WebP and is untracked.
+````
 
 ## Output used
 

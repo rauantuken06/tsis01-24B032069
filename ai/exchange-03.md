@@ -247,9 +247,110 @@ Why CSS 3D won over WebGL: WebGL would break the no-dependencies rule (NFR-07) a
 
 ### Response to Prompt 2
 
-**Placeholder — response not yet available.** The agent's final chat reply to Prompt 2 was written after this file was saved, so it could not be copied here in the same response. It must be pasted below from the session transcript before submission. Nothing has been written here in its place. The changes from Prompt 2 are listed under "Changes made".
+The agent's visible chat text is reproduced below in order and without edits. Between these messages the agent ran tool calls:
 
-_(To be pasted from the session transcript.)_
+- read the requirement lines, then ran a Python script (written to its scratchpad) to update `docs/01_requirements.md` and `docs/requirements.csv`;
+- edited `docs/02_content_privacy.md` and `docs/03_design.md`;
+- rewrote `docs/diagrams/component.puml`;
+- wrote `ai/exchange-03.md` and updated `docs/08_checkpoints.md`;
+- ran validation scripts.
+
+The agent did **not** download PlantUML. The response was copied into this file later from the session conversation history.
+
+````markdown
+I'll read the current requirements text so the edits match it exactly.
+````
+
+````markdown
+Applying the requirement changes to the Markdown and CSV in one script, so both files get identical text.
+````
+
+````markdown
+The shell choked on quoting in the heredoc. I'll put the script in a file instead.
+````
+
+````markdown
+`FR-06` also starts a row in the traceability table. I'll narrow the match to requirement rows, which end in priority and iteration. Nothing was written yet.
+````
+
+````markdown
+Requirements: 10 FR, 8 NFR, 10 US, 23 AC, 0 errors. Next, the keyboard text in the content inventory.
+````
+
+````markdown
+Now the design document. First I'll find each line that needs changing.
+````
+
+````markdown
+The pattern matched too much, but I wrote this file earlier in the session, so I'll edit it directly from the known text.
+````
+
+````markdown
+AD-02's reason "No dependency" could also suggest that a WebGL shader needs one. I'll make it precise.
+````
+
+````markdown
+Now the component diagram, rewritten so the page-structure component holds all nine sections explicitly and each module links to the sections it uses.
+````
+
+````markdown
+Now the checkpoints. I'll update entry 01 (baseline v0.2, 23 AC) and entry 02 (proposals applied).
+````
+
+````markdown
+Running the full revalidation from a script file.
+````
+
+````markdown
+T3 is finalised. All accepted proposals (P1–P7) are applied consistently across the four documents, and the final validation found no errors. Nothing was implemented or committed, I didn't download PlantUML, and nothing claims supervisor approval or website tests.
+
+**Changed files**
+- [docs/01_requirements.md](docs/01_requirements.md) and [docs/requirements.csv](docs/requirements.csv), now baseline v0.2:
+  - FR-06 now includes the skill keyboard, with the course list still visible and no skill levels.
+  - FR-08 now allows an HTTPS demo link.
+  - NFR-01 now includes the particle cap (80 desktop / 30 mobile) and pausing in hidden tabs.
+  - NFR-02 now covers reduced motion and says no effect may hide content.
+  - US-03 is reworded to "mobile or motion-sensitive visitor". Its ID, priority, AC-05 and AC-06 are unchanged.
+  - Added AC-21 (US-09, Must), AC-22 (US-09, Should) and AC-23 (US-03, Must), all in iteration 2.
+  - A1 and Q4 now say English is the confirmed default language.
+  - Traceability, the iteration 2 backlog, the exit criteria ("all 23") and the "Later" list (Easter egg) are updated, and a new Change log records all changes.
+- [docs/02_content_privacy.md](docs/02_content_privacy.md) (v0.3) has a new "Skill keyboard" block in kk, ru and en, plus English stated as the default language:
+  - 8 label rows: keyboard name, panel hint, screen-reader instructions and 5 group names.
+  - 11 key descriptions, each traced to a KBTU course or the ItDevGroup role.
+- [docs/03_design.md](docs/03_design.md) (v0.2):
+  - The proposals are marked as applied and the traceability table is updated.
+  - The keyboard text now points to the content inventory.
+  - The WebGL statements are corrected. Native WebGL is a browser API with no dependency, and only Three.js would add one. The case for CSS 3D now rests on code size, the performance budget, accessibility and fallbacks.
+- [docs/diagrams/component.puml](docs/diagrams/component.puml): the page-structure package now holds 9 separate section components, one per `data-section`. Each JavaScript module links to the sections it uses.
+- [docs/08_checkpoints.md](docs/08_checkpoints.md): Checkpoints 01 and 02 record the design-driven changes. Approval is still pending.
+- [ai/exchange-03.md](ai/exchange-03.md):
+  - Copied word for word: the T3 prompt, my full original reply (all 6 messages) and your follow-up prompt.
+  - Recorded: the blocked PlantUML download and the WebGL correction.
+  - Placeholder: the reply to the follow-up is clearly marked.
+
+**Final counts:** 10 FR, 8 NFR, 10 US, 23 AC. Every user story has at least 2 ACs (US-03 has 3, US-09 has 4).
+
+**Validation results**
+- **Requirements CSV:**
+  - The header is exact and every row has 6 columns.
+  - All IDs are unique and every parent link is valid.
+  - Every FR has a user story, and no AC is planned before its story.
+  - The Markdown and CSV match, and every AC is in Given / When / Then form.
+- **Traceability:** all 23 ACs appear in the traceability table and the backlog, and the heading counts read 10 / 8 / 10 / 23.
+- **Languages:** all 11 key descriptions and all 8 label rows are filled in kk, ru and en with the correct scripts. The keys match across the content inventory, the design key table and both wireframes. The only "level" and "percent" hits are in the rule that says not to show them.
+- **Diagrams:** all 5 files have matching start/end tags and balanced braces and mention all 9 sections. `component.puml` has 9 `data-section` components.
+- **Design wording:** no old proposal wording is left in the design document.
+- **Links and privacy:** there are no `http://` URLs, emails or ID-like strings.
+
+**Remaining limitations**
+- **Diagrams:** none of the five has been rendered, so a syntax problem could still show up. Please render them with `-charset UTF-8`.
+- **Translations:** the kk and ru texts, including the new keyboard text, haven't been reviewed by a native speaker.
+- **Not measured yet:** the performance budget and particle cost are estimates until a prototype exists.
+- **InfinityFree check:** the possible host cookie and JavaScript check is still pending deployment. AC-16, NFR-06 and NFR-08 are unchanged.
+- **Still open:** the English school name mismatch, the Alyp-Satu repo description, the student ID in repo metadata, and the exact months at ItDevGroup.
+- **Wording to consider:** AC-10, AC-20 and risk R2 in T1 say "approved content inventory", meaning the student-confirmed inventory, not supervisor approval. I left them unchanged, but "confirmed" would be clearer if you want to reword them.
+- **Placeholders:** the follow-up replies in `ai/exchange-01.md`, `ai/exchange-02.md` and `ai/exchange-03.md` all still need to be pasted from the transcript. This reply is the one for exchange-03.
+````
 
 ## Output used
 
