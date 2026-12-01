@@ -16,7 +16,9 @@ This notice does not change the licence of any third-party material. Third-party
 | --- | --- | --- | --- |
 | Profile photo (intro section): `src/assets/profile-photo.webp`, WebP, 600 × 1065 px, 29,826 bytes (about 29 KB); metadata removed | Student's own original photo | Rauan Tuken (copyright owner) | All Rights Reserved. The owner permits its publication on this public website (permission given 2026-12-01). Not licensed for reuse by others. |
 | Website text in Kazakh, Russian and English | Written for this project from the student's confirmed facts; drafts prepared with an AI assistant (Claude), see `ai/` | Rauan Tuken | All Rights Reserved. |
-| Website source code (HTML, CSS, JavaScript) | Original code for this project (not written yet) | Rauan Tuken | All Rights Reserved. |
+| Website source code (HTML, CSS, JavaScript): `src/index.html`, `src/css/styles.css`, `src/js/*.js` | Original code written for this project with an AI assistant (T4, 2026-12-01), see `ai/` and `docs/evidence/` | Rauan Tuken | All Rights Reserved. |
+| Favicon: `src/assets/favicon.svg`, SVG, 551 bytes | Original "RT" keycap icon drawn for this project (T4) | Rauan Tuken | All Rights Reserved. |
+| Inline SVG icons in `src/index.html` (arrow, graduation cap, school building, basketball, dumbbell, gamepad, shield) | Simple original line icons drawn for this project (T4); no icon library or logo is used | Rauan Tuken | All Rights Reserved. |
 | Repository structure and documentation templates | TSIS #01 course template | Course instructors | Used for coursework. No license is stated in the template; not covered by the copyright notice above. |
 | Fonts | System fonts of the visitor's device | Operating system vendors | No font files are included or downloaded. |
 
