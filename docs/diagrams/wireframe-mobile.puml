@@ -1,0 +1,80 @@
+@startsalt wireframe-mobile
+' Rauan Tuken — Developer Portfolio
+' Mobile wireframe, 375 px wide, English (default). TSIS #01, T3 draft (2026-12-01).
+' Render with UTF-8 (-charset UTF-8). Layout only: colours and effects are described in docs/03_design.md.
+{+
+  <b>Mobile wireframe — 375 px (English)
+  ==
+  { <b>Rauan Tuken | . | [Menu] }
+  { [ENG] | [ҚАЗ] | [РУС] }
+  ..
+  {^"Menu panel (open, aria-expanded=true)"
+    About
+    Education
+    Subjects
+    Experience
+    Interests
+    Projects
+    Plans
+    Contact
+    Privacy
+  }
+  ==
+  {^"intro (data-section=intro)"
+    {+ profile-photo.webp
+       240 x 300 frame }
+    <b>Rauan Tuken
+    Information Systems student at KBTU.
+    Backend Developer Intern at Soup, Astana.
+    [View GitHub profile]
+  }
+  {^"education (data-section=education)"
+    {+ KBTU — Information Systems }
+    {+ School-Gymnasium No. 86 }
+  }
+  {^"subjects (data-section=subjects)"
+    {^"Skill keyboard (flat grid, 3 columns)"
+      [C++] | [Java] | [PostgreSQL]
+      [Android] | [Angular] | [React]
+      [Django] | [DRF] | [Wireshark]
+      [Metasploit] | [Sguil] | .
+    }
+    {+ <b>C++
+       Used in the Algorithms and Data
+       Structures course at KBTU. }
+    8 KBTU courses (list)
+  }
+  {^"experience (data-section=experience)"
+    | Soup, Astana — [Current]
+    | ItDevGroup, Almaty — 2026
+  }
+  {^"activities (data-section=activities)"
+    [Basketball]
+    [Gym training]
+    [Video games]
+  }
+  {^"projects (data-section=projects) — stacked cards"
+    {+ <b>Alyp-Satu — [In development]
+       [View repository] }
+    {+ <b>ai-word-helper — [Completed]
+       [View repository] }
+    {+ <b>Training-Run-Monitor — [Completed]
+       [View repository]
+       [Open live demo] }
+  }
+  {^"plans (data-section=plans)"
+    Backend and full-stack goal
+  }
+  {^"contact (data-section=contact)"
+    [View GitHub profile]
+  }
+  {^"privacy (data-section=privacy)"
+    Privacy statement (short)
+  }
+  ==
+  © 2026 Rauan Tuken
+  ..
+  Lite tier: up to 30 particles, no tilt.
+  Static tier (reduced motion): no particles, no transitions.
+}
+@endsalt

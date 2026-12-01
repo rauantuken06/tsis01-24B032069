@@ -2,7 +2,7 @@
 
 **Project:** Rauan Tuken — Developer Portfolio
 **Assignment:** Software Engineering TSIS #01, stage T1 (Requirements Baseline and Agile Plan)
-**Status:** Draft baseline v0.1, prepared for supervisor review. Not yet approved.
+**Status:** Draft baseline v0.2 (T3 design-driven changes applied, see Change log), prepared for supervisor review. Not yet approved.
 **Machine-readable copy:** [requirements.csv](requirements.csv) (same IDs, priorities and iterations).
 
 The product is a static, single-page, multilingual (Kazakh, Russian, English) portfolio website for Rauan Tuken, an Information Systems student at Kazakh-British Technical University (KBTU). It is built with semantic HTML5, CSS3 and vanilla JavaScript and is hosted for free on InfinityFree with HTTPS.
@@ -48,9 +48,9 @@ The product is a static, single-page, multilingual (Kazakh, Russian, English) po
 | FR-03 | When the language changes, the script sets `<html lang>` to `kk`, `ru` or `en` and updates `document.title` and `<meta name="description">` to the text for that language. | Must | 1 |
 | FR-04 | A sticky header shows navigation links to all nine sections. At widths of 768 px and below, the links are hidden behind a menu button that uses `aria-expanded` and closes after a link is selected. | Should | 1 |
 | FR-05 | The intro section shows the full name (Rauan Tuken), the current role (Information Systems student at KBTU, Backend Developer Intern at Soup), the career goal (backend and full-stack development) and a link to the GitHub profile `https://github.com/rauantuken06`. | Must | 1 |
-| FR-06 | The education section lists Kazakh-British Technical University (major: Information Systems) and School-Gymnasium No. 86 named after Gabit Musurepov. The subjects section lists the university subjects confirmed by the student (see Assumptions). | Must | 2 |
+| FR-06 | The education section lists Kazakh-British Technical University (major: Information Systems) and School-Gymnasium No. 86 named after Gabit Musurepov. The subjects section lists the eight KBTU courses confirmed by the student as visible text. It also shows the confirmed technologies as an interactive skill keyboard: each key shows a localized description of where the technology was studied or used, and no skill levels are shown. | Must | 2 |
 | FR-07 | The experience section lists two entries in reverse chronological order: (1) Backend Developer Intern, Soup, Astana (current); (2) Full-Stack and Android Developer, ItDevGroup, Almaty, about six months in 2026. Each entry shows role, company, city and period. | Must | 2 |
-| FR-08 | The projects section shows three project cards: Alyp-Satu (status: in development), ai-word-helper and Training-Run-Monitor (a tool for monitoring AI/ML model training). Each card shows a title, a short description, a status label and, if the repository is public, an HTTPS link to it. | Must | 2 |
+| FR-08 | The projects section shows three project cards: Alyp-Satu (status: in development), ai-word-helper and Training-Run-Monitor (a tool for monitoring AI/ML model training). Each card shows a title, a short description, a status label and, if the repository is public, an HTTPS link to it. A card may also show an HTTPS link to a live demo (Training-Run-Monitor). | Must | 2 |
 | FR-09 | The activities section lists basketball, gym training and video games (Metro Exodus, Red Dead Redemption 2, Cyberpunk 2077). The plans section describes the career goal of becoming a backend and full-stack developer. | Must | 2 |
 | FR-10 | The contact section offers the public GitHub profile as the only contact method. The privacy section explains that the site has no forms, cookies, analytics or third-party trackers, and that `localStorage` stores only the language choice. | Must | 1 |
 
@@ -58,8 +58,8 @@ The product is a static, single-page, multilingual (Kazakh, Russian, English) po
 
 | ID | Category | Requirement (measurable) | Priority | Iteration |
 |---|---|---|---|---|
-| NFR-01 | Performance | Lighthouse Performance score is at least 90 in mobile mode, and the total transferred page weight is at most 1 MB. | Should | 2 |
-| NFR-02 | Accessibility | Lighthouse Accessibility score is at least 90; text contrast is at least 4.5:1 (WCAG 2.1 AA); all interactive elements work with the keyboard and show a visible focus outline; every `<img>` has a non-empty `alt` attribute. | Must | 2 |
+| NFR-01 | Performance | Lighthouse Performance score is at least 90 in mobile mode, and the total transferred page weight is at most 1 MB. The particle background uses at most 80 particles on desktop and 30 on mobile, and its animation pauses when the browser tab is hidden. | Should | 2 |
+| NFR-02 | Accessibility | Lighthouse Accessibility score is at least 90; text contrast is at least 4.5:1 (WCAG 2.1 AA); all interactive elements work with the keyboard and show a visible focus outline; every `<img>` has a non-empty `alt` attribute. With `prefers-reduced-motion: reduce`, non-essential animation is turned off, and no animation or visual effect hides essential content. | Must | 2 |
 | NFR-03 | Responsiveness | At viewport widths of 375 px, 768 px and 1280 px, in all three languages, `document.documentElement.scrollWidth` is not greater than the viewport width (no horizontal scrolling) and no text overlaps. | Must | 1 |
 | NFR-04 | Security and link integrity | The site is served only over HTTPS on InfinityFree. All asset and link URLs are relative or use `https://`. The browser console shows 0 mixed-content warnings, and a link check finds 0 broken links and 0 missing assets (HTTP 404). | Must | 1 |
 | NFR-05 | Web standards | The page declares `<meta charset="UTF-8">` and a viewport meta tag, has a meaningful title in each language, and passes the W3C HTML validator with 0 errors. | Must | 1 |
@@ -75,7 +75,7 @@ Each story links to one parent functional requirement.
 |---|---|---|---|---|
 | US-01 | FR-02 | As a visitor who prefers Kazakh, Russian or English, I want to switch the page language with one click, so that I can read all content in my language. | Must | 1 |
 | US-02 | FR-03 | As a screen-reader user or a search engine, I want the page language and metadata to match the visible text, so that the content is pronounced and indexed correctly. | Must | 1 |
-| US-03 | FR-04 | As a mobile visitor, I want a compact menu and a layout without horizontal scrolling, so that I can move between sections easily on my phone. | Should | 1 |
+| US-03 | FR-04 | As a mobile or motion-sensitive visitor, I want a compact menu, a layout without horizontal scrolling and a calm version of the page without heavy motion, so that I can move between sections easily and comfortably on any device. | Should | 1 |
 | US-04 | FR-05 | As a recruiter, I want to see who Rauan is and which role Rauan is looking for at the top of the page, so that I can quickly decide if the profile matches my vacancy. | Must | 1 |
 | US-05 | FR-07 | As a recruiter, I want to see real work experience with company, role, city and period, so that I can judge Rauan's practical background. | Must | 2 |
 | US-06 | FR-08 | As a technical interviewer, I want to see short project descriptions with their status and links to the code, so that I can review Rauan's technical work. | Must | 2 |
@@ -84,7 +84,7 @@ Each story links to one parent functional requirement.
 | US-09 | FR-06 | As a recruiter or the course instructor, I want to see Rauan's education and the subjects of the study programme, so that I can understand Rauan's academic background. | Must | 2 |
 | US-10 | FR-09 | As a visitor who wants to know the person behind the profile, I want to read about Rauan's activities and future plans, so that I can see Rauan's interests and career direction. | Must | 2 |
 
-### Acceptance criteria (20)
+### Acceptance criteria (23)
 
 Each acceptance criterion links to one parent user story and uses Given / When / Then.
 
@@ -110,6 +110,9 @@ Each acceptance criterion links to one parent user story and uses Given / When /
 | AC-18 | US-09 | **Given** the subjects section in each of the three languages, **when** it is compared with the student-confirmed subject list in `docs/02_content_privacy.md`, **then** the number of listed subjects equals the number on the confirmed list, every subject is translated (0 untranslated items), and there are 0 subjects that are not on the list. |
 | AC-19 | US-10 | **Given** the activities section in each of the three languages, **when** it is displayed, **then** it lists exactly three activities (basketball, gym training, video games), and the video games item names Metro Exodus, Red Dead Redemption 2 and Cyberpunk 2077. |
 | AC-20 | US-10 | **Given** the plans section in each of the three languages, **when** it is compared with the approved content inventory in `docs/02_content_privacy.md`, **then** it names backend development and full-stack development as career goals and contains 0 dates, employers or achievements that are not in the inventory. |
+| AC-21 | US-09 | **Given** the subjects section in any of the three languages, **when** the visitor activates each of the 11 skill keys with the mouse, by touch and with the keyboard (Tab and arrow keys to move, Enter or Space to select), **then** all 11 keys are reachable and selectable, the selected key has `aria-pressed="true"`, and the description panel shows that key's description in the current language. |
+| AC-22 | US-09 | **Given** JavaScript is disabled, **when** the page is loaded, **then** the subjects section shows all 8 KBTU courses and all 11 skill key descriptions as visible English text. |
+| AC-23 | US-03 | **Given** `prefers-reduced-motion: reduce` and a 375 px wide viewport, **when** the page is loaded and scrolled from top to bottom, **then** no particle animation runs, no element moves or tilts, and all 9 sections are visible without waiting for any animation. |
 
 ### Traceability summary
 
@@ -118,15 +121,15 @@ Each acceptance criterion links to one parent user story and uses Given / When /
 | FR-01 | US-07 | AC-13, AC-14 | NFR-05 |
 | FR-02 | US-01 | AC-01, AC-02 | NFR-07 |
 | FR-03 | US-02 | AC-03, AC-04 | NFR-05 |
-| FR-04 | US-03 | AC-05, AC-06 | NFR-03 |
+| FR-04 | US-03 | AC-05, AC-06, AC-23 | NFR-02, NFR-03 |
 | FR-05 | US-04 | AC-07, AC-08 | NFR-04 |
-| FR-06 | US-09 | AC-17, AC-18 | NFR-06 |
+| FR-06 | US-09 | AC-17, AC-18, AC-21, AC-22 | NFR-02, NFR-06, NFR-08 |
 | FR-07 | US-05 | AC-09, AC-10 | NFR-06 |
 | FR-08 | US-06 | AC-11, AC-12 | NFR-04 |
 | FR-09 | US-10 | AC-19, AC-20 | NFR-06 |
 | FR-10 | US-08 | AC-15, AC-16 | NFR-06 |
 
-Every functional requirement has one user story, and every user story has two acceptance criteria.
+Every functional requirement has one user story, and every user story has at least two acceptance criteria (US-03 and US-09 have more since the T3 design changes).
 
 ## Constraints
 
@@ -205,20 +208,22 @@ Priorities use MoSCoW: **Must** = required for the baseline and grading, **Shoul
 | 5 | NFR-02 — accessibility audit (Lighthouse, contrast, keyboard, alt text) | Must |
 | 6 | NFR-01 — performance audit (Lighthouse mobile, page weight) | Should |
 | 7 | NFR-08 — cross-browser and no-JavaScript check | Should |
-| 8 | Regression run of all iteration 1 acceptance criteria and final redeployment | Must |
+| 8 | T3 design changes: skill keyboard (FR-06, AC-21, AC-22), demo link (FR-08), reduced motion and motion levels (NFR-02, AC-23), particle budget (NFR-01) | Must |
+| 9 | Regression run of all iteration 1 acceptance criteria and final redeployment | Must |
 
-**Exit criteria:** all 20 acceptance criteria and 8 NFRs are checked and recorded in `docs/tests.csv`; final version is deployed over HTTPS.
+**Exit criteria:** all 23 acceptance criteria and 8 NFRs are checked and recorded in `docs/tests.csv`; final version is deployed over HTTPS.
 
 ### Later (Could — outside this baseline)
 
 - Simple CSS animations for section headings (only if NFR-01 and NFR-02 still pass).
 - Print-friendly stylesheet.
+- Optional "hoop" Easter egg from the T3 design (visual only, stores nothing).
 
 ## Assumptions and open questions
 
 **Assumptions**
 
-- A1: English is the default language on the first visit (when nothing is saved in `localStorage`).
+- A1: English is the default language on the first visit (when nothing is saved in `localStorage`). *(Confirmed by the student in T3.)*
 - A2: The only public contact method is the GitHub profile. No email or phone is shown.
 - A3: The ItDevGroup period is shown as "about six months, 2026" until exact months are confirmed.
 - A4: Fonts are system fonts or self-hosted files, so no third-party font requests are made.
@@ -229,6 +234,15 @@ Priorities use MoSCoW: **Must** = required for the baseline and grading, **Shoul
 - Q1: Which university subjects should be listed in the `subjects` section? *(Answered in T2: eight KBTU courses, see `02_content_privacy.md`.)*
 - Q2: What are the exact start and end months at ItDevGroup? *(Still open; the site shows "about six months, 2026".)*
 - Q3: Which project repositories are public, and what are their exact URLs? What short description should be used for ai-word-helper and Alyp-Satu? *(Answered in T2: all three repositories are public; descriptions and statuses are in `02_content_privacy.md`.)*
-- Q4: Should the default language be English, Kazakh or the browser language? *(Still open.)*
+- Q4: Should the default language be English, Kazakh or the browser language? *(Answered in T3: English is the confirmed default language.)*
 - Q5: Should the site include a profile photo? If yes, it needs alt text and permission for publication. *(Answered in T2: yes, the student's own photo, published with permission.)*
 - Q6: Is a professional network profile (for example, LinkedIn) allowed as a second public contact method? *(Answered in T2: no LinkedIn; GitHub is the only contact method.)*
+
+## Change log
+
+| Version | Date | Stage | Change |
+|---|---|---|---|
+| v0.1 | 2026-12-01 | T1 | Initial baseline: 10 FR, 8 NFR, 8 US, 16 AC. |
+| v0.1 | 2026-12-01 | T1 follow-up | Added US-09 (FR-06) and US-10 (FR-09) with AC-17 to AC-20. |
+| v0.1 | 2026-12-01 | T2 follow-up | Neutral wording in the audience table, user goals and US-04, US-05, US-06, US-09, US-10; "Cyberpunk 2077" in FR-09 and AC-19; notes on Q1–Q6. |
+| v0.2 | 2026-12-01 | T3 (proposals P1–P7, accepted by the student) | P1: FR-06 extended with the skill keyboard. P2: FR-08 allows an HTTPS demo link. P3: NFR-02 covers reduced motion and effects that must not hide content. P4: NFR-01 adds the particle budget. P5: new AC-21 and AC-22 (US-09) and AC-23 (US-03); US-03 reworded to cover motion-sensitive visitors (ID and AC-05, AC-06 unchanged). P6: keyboard text added to `02_content_privacy.md`. P7: English confirmed as the default language (A1, Q4). Backlog iteration 2 updated. |

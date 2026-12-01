@@ -1,0 +1,71 @@
+@startuml use-case
+' Rauan Tuken — Developer Portfolio
+' TSIS #01, T3 draft (2026-12-01). Render with UTF-8 (-charset UTF-8).
+!pragma layout smetana
+title Rauan Tuken — Developer Portfolio\nUse-case diagram (T3 draft)
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Visitor" as Visitor
+actor "Recruiter" as Recruiter
+actor "Technical\ninterviewer" as Interviewer
+actor "Motion-sensitive /\nassistive-technology user" as A11y
+actor "Course instructor /\nautomated grader" as Grader
+actor "GitHub" as GitHub <<external system>>
+actor "Vercel\n(project demo)" as Vercel <<external system>>
+
+Recruiter --|> Visitor
+Interviewer --|> Visitor
+A11y --|> Visitor
+
+rectangle "Static single-page portfolio (InfinityFree, HTTPS)" {
+  usecase "Open portfolio\n(English by default)" as UC_Open
+  usecase "Restore saved language\n(localStorage)" as UC_Restore
+  usecase "Switch language\nkk / ru / en\n(US-01, US-02)" as UC_Lang
+  usecase "Navigate to a section\n(header links / mobile menu)\n(US-03)" as UC_Nav
+  usecase "Read intro (hero)\n(US-04)" as UC_Intro
+  usecase "Read education and\nKBTU courses (US-09)" as UC_Edu
+  usecase "Explore skill keyboard\n(mouse, touch, keyboard)" as UC_Keys
+  usecase "View experience\ntimeline (US-05)" as UC_Exp
+  usecase "Explore project cards\n(US-06)" as UC_Proj
+  usecase "Open repository\nor live demo" as UC_Repo
+  usecase "Read interests and\ncareer plans (US-10)" as UC_Plans
+  usecase "Contact via GitHub\n(US-08)" as UC_Contact
+  usecase "Read privacy statement\n(US-08)" as UC_Privacy
+  usecase "Use reduced-motion /\nstatic version" as UC_Static
+  usecase "Trigger optional\nEaster egg" as UC_Egg
+  usecase "Check 9 sections and\ngrading markers (US-07)" as UC_Check
+}
+
+Visitor --> UC_Open
+Visitor --> UC_Lang
+Visitor --> UC_Nav
+Visitor --> UC_Intro
+Visitor --> UC_Edu
+Visitor --> UC_Exp
+Visitor --> UC_Proj
+Visitor --> UC_Plans
+Visitor --> UC_Contact
+Visitor --> UC_Privacy
+A11y --> UC_Static
+Grader --> UC_Check
+Grader --> UC_Lang
+
+UC_Open ..> UC_Restore : <<include>>
+UC_Keys ..> UC_Edu : <<extend>>
+UC_Repo ..> UC_Proj : <<extend>>
+UC_Egg ..> UC_Keys : <<extend>>
+
+UC_Intro --> GitHub
+UC_Contact --> GitHub
+UC_Repo --> GitHub
+UC_Repo --> Vercel
+
+note bottom of UC_Check
+  data-testid: lang-kk, lang-ru, lang-en
+  data-section: intro, education, subjects,
+  experience, activities, projects, plans,
+  contact, privacy
+end note
+@enduml

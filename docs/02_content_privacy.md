@@ -2,7 +2,7 @@
 
 **Project:** Rauan Tuken — Developer Portfolio
 **Stage:** TSIS #01, T2 (Content, Privacy and Ethics)
-**Status:** Draft v0.2 (student decisions of 2026-12-01 applied), prepared for supervisor review. Not approved. Kazakh and Russian translations are drafts and have not been reviewed by a native speaker.
+**Status:** Draft v0.3 (T2 student decisions and T3 skill keyboard text applied, 2026-12-01), prepared for supervisor review. Not approved. Kazakh and Russian translations are drafts and have not been reviewed by a native speaker.
 **Date prepared:** 2026-12-01
 **Related:** [01_requirements.md](01_requirements.md), [requirements.csv](requirements.csv), [LICENSES.md](../LICENSES.md)
 
@@ -12,6 +12,7 @@ This document is the single source list for website content. AC-10, AC-18 and AC
 
 ### Editorial rules
 
+- **Default language:** English (confirmed by the student in T3). English text is written in the HTML; Kazakh and Russian are applied by the language switcher.
 - **Name:** "Rauan Tuken" is written in Latin letters in all three languages. AC-04 requires the page title to contain "Rauan Tuken", and the Cyrillic spelling has not been confirmed.
 - **Job titles** are kept in English in all languages ("Backend Developer Intern", "Full-Stack and Android Developer"). They are the titles provided by the student, and this avoids gendered Russian forms.
 - **Russian and Kazakh personal text** uses first-person present tense ("Изучаю…", "оқимын") so that no grammatical gender is assumed.
@@ -106,6 +107,41 @@ No years, grades, GPA or degree level are shown, because they were not confirmed
 | 8 | Киберқауіпсіздік негіздері (Metasploit, Wireshark және Sguil құралдары туралы базалық білім) | Основы кибербезопасности (базовые знания Metasploit, Wireshark и Sguil) | Cybersecurity Fundamentals (basic knowledge of Metasploit, Wireshark and Sguil) |
 
 All eight are KBTU courses (confirmed by the student). Not all of them are completed. The website must not say that the courses are completed, and must not use words such as "expert", "certified" or "completed" for them.
+
+#### Skill keyboard (FR-06, AC-21, AC-22)
+
+The skill keyboard is an interactive view inside the `subjects` section (see `03_design.md`). The course list above stays visible. Key labels are technology names and are **not translated**. Each description says only where the technology was studied or used. No skill levels, ratings or percentages are shown.
+
+**Keyboard labels**
+
+| Key | kk | ru | en |
+|---|---|---|---|
+| Keyboard `aria-label` / heading | Дағдылар пернетақтасы | Клавиатура навыков | Skill keyboard |
+| Panel hint (before a key is selected) | Толығырақ оқу үшін пернені таңдаңыз. | Выберите клавишу, чтобы узнать подробнее. | Select a key to read more. |
+| Keyboard instructions (screen readers) | Пернелер арасында жылжу үшін көрсеткі пернелерін, таңдау үшін Enter немесе Space пернесін пайдаланыңыз. | Используйте клавиши со стрелками для перехода между клавишами, Enter или Space — для выбора. | Use the arrow keys to move between keys and Enter or Space to select. |
+| Group: programming languages | Бағдарламалау тілдері | Языки программирования | Programming languages |
+| Group: data | Деректер | Данные | Data |
+| Group: web | Веб | Веб | Web |
+| Group: mobile | Мобильді әзірлеу | Мобильная разработка | Mobile |
+| Group: security basics | Қауіпсіздік негіздері | Основы безопасности | Security basics |
+
+**Key descriptions (11 keys)**
+
+| Key label | Group | Source | kk | ru | en |
+|---|---|---|---|---|---|
+| C++ | Programming languages | `subjects` 1 | ҚБТУ-дағы «Алгоритмдер және деректер құрылымдары» курсында қолданылды. | Использовался в курсе «Алгоритмы и структуры данных» в КБТУ. | Used in the Algorithms and Data Structures course at KBTU. |
+| Java | Programming languages | `subjects` 2 | ҚБТУ-дағы «Объектіге бағытталған бағдарламалау» курсында қолданылды. | Использовался в курсе «Объектно-ориентированное программирование» в КБТУ. | Used in the Object-Oriented Programming course at KBTU. |
+| PostgreSQL | Data | `subjects` 5 | ҚБТУ-дағы «Дерекқор жүйелері» курсында оқытылды. | Изучался в курсе «Системы баз данных» в КБТУ. | Studied in the Database Systems course at KBTU. |
+| Angular | Web | `subjects` 6 | ҚБТУ-дағы «Веб-әзірлеу» курсының бөлігі. | Часть курса «Веб-разработка» в КБТУ. | Part of the Web Development course at KBTU. |
+| React | Web | `subjects` 6 | ҚБТУ-дағы «Веб-әзірлеу» курсының бөлігі. | Часть курса «Веб-разработка» в КБТУ. | Part of the Web Development course at KBTU. |
+| Django | Web | `subjects` 6 | ҚБТУ-дағы «Веб-әзірлеу» курсының бөлігі. | Часть курса «Веб-разработка» в КБТУ. | Part of the Web Development course at KBTU. |
+| DRF | Web | `subjects` 6 | Django REST Framework — ҚБТУ-дағы «Веб-әзірлеу» курсының бөлігі. | Django REST Framework — часть курса «Веб-разработка» в КБТУ. | Django REST Framework, part of the Web Development course at KBTU. |
+| Android | Mobile | `experience` entry 2 | ItDevGroup компаниясындағы Full-Stack and Android Developer ретіндегі жұмысымның бөлігі (2026). | Часть моей работы в роли Full-Stack and Android Developer в ItDevGroup (2026). | Part of my role as a Full-Stack and Android Developer at ItDevGroup (2026). |
+| Wireshark | Security basics | `subjects` 8 | ҚБТУ-дағы «Киберқауіпсіздік негіздері» курсынан алынған базалық білім. | Базовые знания из курса «Основы кибербезопасности» в КБТУ. | Basic knowledge from the Cybersecurity Fundamentals course at KBTU. |
+| Metasploit | Security basics | `subjects` 8 | ҚБТУ-дағы «Киберқауіпсіздік негіздері» курсынан алынған базалық білім. | Базовые знания из курса «Основы кибербезопасности» в КБТУ. | Basic knowledge from the Cybersecurity Fundamentals course at KBTU. |
+| Sguil | Security basics | `subjects` 8 | ҚБТУ-дағы «Киберқауіпсіздік негіздері» курсынан алынған базалық білім. | Базовые знания из курса «Основы кибербезопасности» в КБТУ. | Basic knowledge from the Cybersecurity Fundamentals course at KBTU. |
+
+With JavaScript disabled, the English descriptions are shown as text under each key (AC-22).
 
 ### Section `experience`
 
@@ -298,6 +334,8 @@ If the host adds a cookie or script (risk E14), this statement must be updated b
 | ai-word-helper repository | Public, HTTP 200 over HTTPS, checked 2026-12-01 | Same |
 | Training-Run-Monitor repository | Public, HTTP 200 over HTTPS, checked 2026-12-01 | Same |
 | Training-Run-Monitor demo `https://training-run-monitor-gold.vercel.app/` | HTTP 200 over HTTPS with a valid certificate, no redirects; page title "Training Run Monitor"; plain HTTP redirects to HTTPS (308). Checked 2026-12-01 | `curl` link check; URL taken from the repository "homepage" field |
+| Skill keyboard labels and 11 key descriptions | Written from confirmed facts only (KBTU courses, ItDevGroup role); added in T3 | Proposal P6, accepted by the student 2026-12-01; kk and ru are drafts |
+| Default language | English, confirmed by student | T3 follow-up, 2026-12-01 |
 | Kazakh translations | Draft, not reviewed | Native-speaker review needed |
 | Russian translations | Draft, not reviewed | Native-speaker review needed |
 | Profile photo | `src/assets/profile-photo.webp`: WebP, 600 × 1065 px, 29,826 bytes (about 29 KB). Made from the original PNG (721 × 1280 px, 893,397 bytes). PSNR 40.5 dB against the resized original; visual check passed; simple WebP file with no EXIF, XMP or ICC data. Original PNG was never committed and was deleted after the check. Checked 2026-12-01 | Alt text matches the photo (head-and-shoulders portrait, plain background) |
@@ -315,4 +353,4 @@ Links must be checked again before release, because repository visibility and ex
 5. **InfinityFree cookie and script (E14). Pending deployment check.** After the first deployment, check in DevTools whether the host adds a cookie or a JavaScript check. AC-16, NFR-06 and NFR-08 stay unchanged until this is actually verified.
 6. **Student ID in repository metadata (E2).** Check whether the repository name or `submission.json` must contain the student ID while the repository is public, and ask the supervisor.
 7. **GitHub display name.** The GitHub profile shows a nickname instead of the real name. This is the student's choice; it may be worth changing for recruiters.
-8. **Default language and exact ItDevGroup months.** Still open from T1 (Q2, Q4).
+8. **Exact ItDevGroup months.** Still open from T1 (Q2). (The default language, Q4, was confirmed as English in T3.)

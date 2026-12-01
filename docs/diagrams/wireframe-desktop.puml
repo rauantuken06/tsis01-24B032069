@@ -1,0 +1,88 @@
+@startsalt wireframe-desktop
+' Rauan Tuken — Developer Portfolio
+' Desktop wireframe, 1280 x 800, English (default). TSIS #01, T3 draft (2026-12-01).
+' Render with UTF-8 (-charset UTF-8). Layout only: colours and effects are described in docs/03_design.md.
+{+
+  <b>Desktop wireframe — 1280 x 800 (English, default language)
+  ==
+  { <b>Rauan Tuken | About | Education | Subjects | Experience | Interests | Projects | Plans | Contact | Privacy | [ENG] | [ҚАЗ] | [РУС] }
+  ==
+  {^"intro — hero (data-section=intro), text above the fold"
+    {
+      <b>Rauan Tuken
+      Information Systems student at KBTU.
+      Currently a Backend Developer Intern at Soup, Astana.
+      I am interested in backend and full-stack development.
+      [View GitHub profile]
+    } | {+
+      .
+      profile-photo.webp
+      300 x 375 frame (4:5)
+      alt: Portrait photo of Rauan Tuken
+      .
+    }
+  }
+  {^"education (data-section=education)"
+    {+ Kazakh-British Technical University (KBTU)
+       Major: Information Systems } | {+ School-Gymnasium No. 86
+       named after Gabit Musurepov }
+  }
+  {^"subjects (data-section=subjects) — Selected courses from my Information Systems programme at KBTU"
+    {^"Skill keyboard (CSS 3D, tilted deck)"
+      [C++] | [Java] | [PostgreSQL] | [Android]
+      [Angular] | [React] | [Django] | [DRF]
+      [Wireshark] | [Metasploit] | [Sguil] | .
+    } | {^"Description panel (aria-live)"
+      <b>PostgreSQL
+      Studied in the Database Systems
+      course at KBTU.
+    }
+    {
+      1. Algorithms and Data Structures (C++)
+      2. Object-Oriented Programming (Java)
+      3. Computer Architecture
+      4. Computer Networks
+      5. Database Systems (PostgreSQL)
+      6. Web Development (Angular, React, Django, DRF)
+      7. Software Engineering
+      8. Cybersecurity Fundamentals (basic knowledge)
+    }
+  }
+  {^"experience (data-section=experience) — animated vertical timeline"
+    | <b>Soup, Astana — Backend Developer Intern — [Current]
+    | <b>ItDevGroup, Almaty — Full-Stack and Android Developer — 2026, about six months
+  }
+  {^"activities (data-section=activities)"
+    [Basketball] | [Gym training] | [Video games: Metro Exodus, Red Dead Redemption 2, Cyberpunk 2077]
+  }
+  {^"projects (data-section=projects) — interactive cards, 3 columns"
+    {+ <b>Alyp-Satu
+       C2C marketplace (description)
+       Planned features ...
+       [In development]
+       [View repository] } | {+ <b>ai-word-helper
+       Browser extension (description)
+       .
+       [Completed]
+       [View repository] } | {+ <b>Training-Run-Monitor
+       Monitoring AI/ML model training
+       .
+       [Completed]
+       [View repository] [Open live demo] }
+  }
+  {^"plans (data-section=plans)"
+    My goal is to grow as a backend and full-stack developer.
+  }
+  {^"contact (data-section=contact)"
+    You can see my work and contact me through GitHub. | [View GitHub profile]
+  }
+  {^"privacy (data-section=privacy)"
+    Privacy statement: no cookies, analytics, trackers or forms;
+    language choice saved only in localStorage; hosting logs; external links.
+  }
+  ==
+  © 2026 Rauan Tuken. Personal static website.
+  ..
+  Background: canvas particles (violet / cyan) behind all content, aria-hidden
+}
+@endsalt

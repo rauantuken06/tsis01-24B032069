@@ -1,0 +1,37 @@
+@startwbs sitemap
+' Rauan Tuken — Developer Portfolio
+' TSIS #01, T3 draft (2026-12-01). Render with UTF-8 (-charset UTF-8).
+title Rauan Tuken — Developer Portfolio\nSitemap: one page with anchor navigation (T3 draft)
+* index.html (single page, English by default)
+** Header (sticky)
+*** Skip link to main content
+***:Navigation: 9 anchor links
+(menu button at 768 px and below);
+***:Language selector
+lang-en / lang-kk / lang-ru;
+** Main
+***:intro (data-section="intro")
+Hero: name, role, photo, GitHub button;
+***:education (data-section="education")
+KBTU, School-Gymnasium No. 86;
+***:subjects (data-section="subjects")
+Skill keyboard + 8 KBTU courses;
+***:experience (data-section="experience")
+Timeline: Soup, then ItDevGroup;
+***:activities (data-section="activities")
+Basketball, gym training, video games;
+***:projects (data-section="projects")
+Alyp-Satu, ai-word-helper,
+Training-Run-Monitor;
+***:plans (data-section="plans")
+Backend and full-stack goal;
+***:contact (data-section="contact")
+GitHub profile only;
+***:privacy (data-section="privacy")
+Privacy statement;
+** Footer
+** External links (new tab)
+*** GitHub profile
+*** 3 project repositories
+*** Training-Run-Monitor demo (Vercel)
+@endwbs

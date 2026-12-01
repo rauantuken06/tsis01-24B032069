@@ -1,0 +1,98 @@
+@startuml component
+' Rauan Tuken — Developer Portfolio
+' TSIS #01, T3 draft v0.2 (2026-12-01). Render with UTF-8 (-charset UTF-8).
+!pragma layout smetana
+title Rauan Tuken — Developer Portfolio\nComponent diagram (T3 draft v0.2)
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+cloud "InfinityFree\nstatic HTTPS hosting" as Host
+cloud "GitHub / Vercel\n(external links only)" as External
+
+node "Visitor's browser" {
+
+  package "Page structure: src/index.html (English default, no-js fallback)" as Page {
+    [Header\nnav: 9 anchor links + menu button\nlanguage selector:\nlang-en / lang-kk / lang-ru] as Header
+    [Background canvas\n(aria-hidden)] as Canvas
+
+    package "main: 9 sections (one element per data-section)" as Main9 {
+      [intro\ndata-section="intro"\nhero, photo, GitHub button] as S_intro
+      [education\ndata-section="education"] as S_education
+      [subjects\ndata-section="subjects"\nskill keyboard + 8 KBTU courses] as S_subjects
+      [experience\ndata-section="experience"\ntimeline] as S_experience
+      [activities\ndata-section="activities"] as S_activities
+      [projects\ndata-section="projects"\n3 interactive cards] as S_projects
+      [plans\ndata-section="plans"] as S_plans
+      [contact\ndata-section="contact"\nGitHub link only] as S_contact
+      [privacy\ndata-section="privacy"\nprivacy statement] as S_privacy
+    }
+
+    [Footer] as Footer
+  }
+
+  [src/css/styles.css\ntokens, layout, 3D keyboard,\nmotion tiers, no-js styles] as CSS
+  [src/assets/profile-photo.webp\n600 x 1065 px, 29.1 KB] as Photo
+
+  package "src/js (ES modules, no dependencies)" {
+    [main.js\nbootstrap + error isolation] as MainJs
+    [i18n.js\nLanguageController] as I18n
+    [translations.js\nen / kk / ru dictionary] as Dict
+    [storage.js\nsafe localStorage wrapper] as Store
+    [motion.js\ntier: full / lite / static] as Motion
+    [navigation.js\nmenu + active link] as Nav
+    [skill-keyboard.js\nkeys + description panel] as Keys
+    [particles.js\ncanvas 2D particles] as Particles
+    [reveal.js\nsection transitions + timeline] as Reveal
+    [project-cards.js\npointer tilt + glow] as Cards
+    [easter-egg.js\noptional] as Egg
+  }
+
+  database "localStorage\nkey: portfolio.lang" as LS
+}
+
+Host --> Page : serves static files (HTTPS)
+Page ..> CSS : link
+Page ..> MainJs : script type=module
+S_intro ..> Photo : img (alt in 3 languages)
+
+MainJs --> I18n : start first
+MainJs --> Motion
+MainJs --> Nav
+MainJs --> Keys
+MainJs --> Particles
+MainJs --> Reveal
+MainJs --> Cards
+MainJs --> Egg
+
+I18n --> Dict : read strings
+I18n --> Store : get / set language
+Store --> LS
+I18n --> Header : aria-pressed, html lang,\ntitle, meta description
+I18n --> Main9 : data-i18n text in all 9 sections
+I18n --> Footer
+
+Nav --> Header
+Nav ..> Main9 : anchor targets (9 sections)
+Keys --> S_subjects
+Keys --> I18n : localized key descriptions
+Reveal --> Main9 : section transitions
+Reveal --> S_experience : timeline animation
+Cards --> S_projects
+Particles --> Canvas
+
+Particles ..> Motion : reads tier
+Reveal ..> Motion : reads tier
+Keys ..> Motion : reads tier
+Cards ..> Motion : reads tier
+Egg ..> Motion : reads tier
+Egg ..> Particles : one-time effect
+
+S_intro ..> External : GitHub profile
+S_projects ..> External : repositories, Vercel demo
+S_contact ..> External : GitHub profile
+
+note right of LS
+  Only stored value: "en", "kk" or "ru".
+  No cookies, analytics or tracking.
+end note
+@enduml
