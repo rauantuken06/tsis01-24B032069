@@ -14,12 +14,12 @@ The product is a static, single-page, multilingual (Kazakh, Russian, English) po
 | Recruiters and HR specialists (Kazakhstan and abroad) | Screen a candidate for backend or full-stack internships and junior roles | A short intro, real work experience, projects and a safe way to make contact |
 | Technical interviewers and team leads | Check technical background before or after an interview | Project descriptions, stack and links to public GitHub repositories |
 | Course instructor and automated grader | Assess TSIS #01 against the course rules | Required sections, `data-section` and `data-testid` attributes, correct metadata, HTTPS |
-| University peers and the developer community | Learn about Rauan and his projects, find common interests | Projects, activities and the GitHub profile |
+| University peers and the developer community | Learn about Rauan and the portfolio projects, find common interests | Projects, activities and the GitHub profile |
 | Visitors who use mobile phones or assistive technology | Read the site on a small screen or with a screen reader | Responsive layout, correct `lang` attribute, alt text, keyboard access |
 
 ## User goals
 
-1. Understand in under 30 seconds who Rauan is, what he studies and what role he is looking for.
+1. Understand in under 30 seconds who Rauan is, what Rauan studies and which role Rauan is looking for.
 2. Read the page in Kazakh, Russian or English and keep the chosen language on the next visit.
 3. See real education, subjects and work experience (ItDevGroup, Soup) without exaggeration.
 4. Review the three projects (Alyp-Satu, ai-word-helper, Training-Run-Monitor) and open the public code.
@@ -51,7 +51,7 @@ The product is a static, single-page, multilingual (Kazakh, Russian, English) po
 | FR-06 | The education section lists Kazakh-British Technical University (major: Information Systems) and School-Gymnasium No. 86 named after Gabit Musurepov. The subjects section lists the university subjects confirmed by the student (see Assumptions). | Must | 2 |
 | FR-07 | The experience section lists two entries in reverse chronological order: (1) Backend Developer Intern, Soup, Astana (current); (2) Full-Stack and Android Developer, ItDevGroup, Almaty, about six months in 2026. Each entry shows role, company, city and period. | Must | 2 |
 | FR-08 | The projects section shows three project cards: Alyp-Satu (status: in development), ai-word-helper and Training-Run-Monitor (a tool for monitoring AI/ML model training). Each card shows a title, a short description, a status label and, if the repository is public, an HTTPS link to it. | Must | 2 |
-| FR-09 | The activities section lists basketball, gym training and video games (Metro Exodus, Red Dead Redemption 2, Cyberpunk). The plans section describes the career goal of becoming a backend and full-stack developer. | Must | 2 |
+| FR-09 | The activities section lists basketball, gym training and video games (Metro Exodus, Red Dead Redemption 2, Cyberpunk 2077). The plans section describes the career goal of becoming a backend and full-stack developer. | Must | 2 |
 | FR-10 | The contact section offers the public GitHub profile as the only contact method. The privacy section explains that the site has no forms, cookies, analytics or third-party trackers, and that `localStorage` stores only the language choice. | Must | 1 |
 
 ### Non-functional requirements (8)
@@ -76,13 +76,13 @@ Each story links to one parent functional requirement.
 | US-01 | FR-02 | As a visitor who prefers Kazakh, Russian or English, I want to switch the page language with one click, so that I can read all content in my language. | Must | 1 |
 | US-02 | FR-03 | As a screen-reader user or a search engine, I want the page language and metadata to match the visible text, so that the content is pronounced and indexed correctly. | Must | 1 |
 | US-03 | FR-04 | As a mobile visitor, I want a compact menu and a layout without horizontal scrolling, so that I can move between sections easily on my phone. | Should | 1 |
-| US-04 | FR-05 | As a recruiter, I want to see who Rauan is and what role he is looking for at the top of the page, so that I can decide quickly if his profile matches my vacancy. | Must | 1 |
-| US-05 | FR-07 | As a recruiter, I want to see real work experience with company, role, city and period, so that I can judge his practical background. | Must | 2 |
-| US-06 | FR-08 | As a technical interviewer, I want to see short project descriptions with their status and links to the code, so that I can review his technical work. | Must | 2 |
+| US-04 | FR-05 | As a recruiter, I want to see who Rauan is and which role Rauan is looking for at the top of the page, so that I can quickly decide if the profile matches my vacancy. | Must | 1 |
+| US-05 | FR-07 | As a recruiter, I want to see real work experience with company, role, city and period, so that I can judge Rauan's practical background. | Must | 2 |
+| US-06 | FR-08 | As a technical interviewer, I want to see short project descriptions with their status and links to the code, so that I can review Rauan's technical work. | Must | 2 |
 | US-07 | FR-01 | As the course instructor, I want every required section to be present and marked with a `data-section` attribute, so that the automated grader can check the page structure. | Must | 1 |
 | US-08 | FR-10 | As a privacy-aware visitor, I want a safe public contact method and a clear privacy note, so that I can contact Rauan and know that the site does not track me. | Must | 1 |
-| US-09 | FR-06 | As a recruiter or the course instructor, I want to see Rauan's education and the subjects he has studied, so that I can understand his academic background. | Must | 2 |
-| US-10 | FR-09 | As a visitor who wants to know the person behind the profile, I want to read about his activities and future plans, so that I can see his interests and career direction. | Must | 2 |
+| US-09 | FR-06 | As a recruiter or the course instructor, I want to see Rauan's education and the subjects of the study programme, so that I can understand Rauan's academic background. | Must | 2 |
+| US-10 | FR-09 | As a visitor who wants to know the person behind the profile, I want to read about Rauan's activities and future plans, so that I can see Rauan's interests and career direction. | Must | 2 |
 
 ### Acceptance criteria (20)
 
@@ -108,7 +108,7 @@ Each acceptance criterion links to one parent user story and uses Given / When /
 | AC-16 | US-08 | **Given** the privacy section in each language, **when** the visitor reads it and opens the DevTools Network and Application tabs, **then** the text states that there are no forms, cookies, analytics or trackers, the browser shows 0 cookies and 0 third-party requests, and `localStorage` contains only the language key. |
 | AC-17 | US-09 | **Given** the education section in each of the three languages, **when** it is displayed, **then** it contains exactly two entries in this order: Kazakh-British Technical University (major: Information Systems) and School-Gymnasium No. 86 named after Gabit Musurepov. |
 | AC-18 | US-09 | **Given** the subjects section in each of the three languages, **when** it is compared with the student-confirmed subject list in `docs/02_content_privacy.md`, **then** the number of listed subjects equals the number on the confirmed list, every subject is translated (0 untranslated items), and there are 0 subjects that are not on the list. |
-| AC-19 | US-10 | **Given** the activities section in each of the three languages, **when** it is displayed, **then** it lists exactly three activities (basketball, gym training, video games), and the video games item names Metro Exodus, Red Dead Redemption 2 and Cyberpunk. |
+| AC-19 | US-10 | **Given** the activities section in each of the three languages, **when** it is displayed, **then** it lists exactly three activities (basketball, gym training, video games), and the video games item names Metro Exodus, Red Dead Redemption 2 and Cyberpunk 2077. |
 | AC-20 | US-10 | **Given** the plans section in each of the three languages, **when** it is compared with the approved content inventory in `docs/02_content_privacy.md`, **then** it names backend development and full-stack development as career goals and contains 0 dates, employers or achievements that are not in the inventory. |
 
 ### Traceability summary
@@ -226,9 +226,9 @@ Priorities use MoSCoW: **Must** = required for the baseline and grading, **Shoul
 
 **Open questions for the student / supervisor**
 
-- Q1: Which university subjects should be listed in the `subjects` section?
-- Q2: What are the exact start and end months at ItDevGroup?
-- Q3: Which project repositories are public, and what are their exact URLs? What short description should be used for ai-word-helper and Alyp-Satu?
-- Q4: Should the default language be English, Kazakh or the browser language?
-- Q5: Should the site include a profile photo? If yes, it needs alt text and permission for publication.
-- Q6: Is a professional network profile (for example, LinkedIn) allowed as a second public contact method?
+- Q1: Which university subjects should be listed in the `subjects` section? *(Answered in T2: eight KBTU courses, see `02_content_privacy.md`.)*
+- Q2: What are the exact start and end months at ItDevGroup? *(Still open; the site shows "about six months, 2026".)*
+- Q3: Which project repositories are public, and what are their exact URLs? What short description should be used for ai-word-helper and Alyp-Satu? *(Answered in T2: all three repositories are public; descriptions and statuses are in `02_content_privacy.md`.)*
+- Q4: Should the default language be English, Kazakh or the browser language? *(Still open.)*
+- Q5: Should the site include a profile photo? If yes, it needs alt text and permission for publication. *(Answered in T2: yes, the student's own photo, published with permission.)*
+- Q6: Is a professional network profile (for example, LinkedIn) allowed as a second public contact method? *(Answered in T2: no LinkedIn; GitHub is the only contact method.)*
