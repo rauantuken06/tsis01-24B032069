@@ -1,0 +1,57 @@
+[
+  {
+    "id": "T6-01 content-completeness (AC-10,17,18,19,20,11)",
+    "pass": true,
+    "detail": "{\"experienceEntries\":2,\"educationEntries\":2,\"courseItems\":8,\"skillKeys\":11,\"activityItems\":3,\"projectCards\":4,\"gamesText\":\"Video games: Metro Exodus, Red Dead Redemption 2, Cyberpunk 2077\"}"
+  },
+  {
+    "id": "T6-02 NFR-03 (768px, en)",
+    "pass": true,
+    "detail": "scrollWidth=768"
+  },
+  {
+    "id": "T6-02 NFR-03 (768px, kk)",
+    "pass": true,
+    "detail": "scrollWidth=768"
+  },
+  {
+    "id": "T6-02 NFR-03 (768px, ru)",
+    "pass": true,
+    "detail": "scrollWidth=768"
+  },
+  {
+    "id": "T6-03 external link attrs (NFR-04)",
+    "pass": true,
+    "detail": "[{\"href\":\"https://github.com/rauantuken06\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://github.com/rauantuken06/soup-multi-lora\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://github.com/rauantuken06/Alyp-Satu\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://github.com/rauantuken06/ai-word-helper\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://github.com/rauantuken06/Training-Run-Monitor\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://training-run-monitor-gold.vercel.app/\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://github.com/rauantuken06\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"},{\"href\":\"https://t.me/lololovich\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"}]"
+  },
+  {
+    "id": "T6-04 WebGL interaction (AC-21 3D path)",
+    "pass": true,
+    "detail": "canvas={\"canvasPresent\":true,\"width\":1184,\"height\":551} pickedAfterClick=cpp consoleErrors=0"
+  },
+  {
+    "id": "T6-05 error handling (blocked 3D chunk -> graceful fallback)",
+    "pass": true,
+    "detail": "{\"keyCount\":11,\"kb3dPresent\":false,\"hasEmptyCanvasArea\":false,\"otherSectionsIntact\":true} pageErrors=0"
+  },
+  {
+    "id": "T6-06 error handling (one module throws -> others still work)",
+    "pass": true,
+    "detail": "htmlClassBefore=js langAfterSwitch=ru loggedModuleError=true"
+  },
+  {
+    "id": "T6-07 no broken requests (NFR-04)",
+    "pass": true,
+    "detail": "failed=[]"
+  },
+  {
+    "id": "T6-08 localStorage tamper safety",
+    "pass": true,
+    "detail": "tamperedValueRejectedTo={\"lang\":\"en\",\"lsValue\":null,\"alertFired\":false}"
+  },
+  {
+    "id": "T6-09 keyboard tab order (skip link first)",
+    "pass": true,
+    "detail": "[{\"tag\":\"A\",\"cls\":\"skip-link\",\"text\":\"Skip to main content\"},{\"tag\":\"A\",\"cls\":\"brand\",\"text\":\"RT\\n        Rauan Tuken\"},{\"tag\":\"A\",\"cls\":\"\",\"text\":\"About\"}]"
+  }
+]

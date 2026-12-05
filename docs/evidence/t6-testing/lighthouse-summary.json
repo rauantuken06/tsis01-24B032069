@@ -1,0 +1,102 @@
+[
+  {
+    "run": "lh-mobile-1.json",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "lighthouseVersion": "13.7.0",
+    "fetchTime": "2026-12-05T20:00:19.378Z",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92
+    },
+    "keyMetrics": {
+      "firstContentfulPaint": "1.1 s",
+      "largestContentfulPaint": "1.4 s",
+      "totalBlockingTime": "160 ms",
+      "cumulativeLayoutShift": "0",
+      "speedIndex": "1.1 s"
+    }
+  },
+  {
+    "run": "lh-mobile-2.json",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "lighthouseVersion": "13.7.0",
+    "fetchTime": "2026-12-05T20:00:42.976Z",
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92
+    },
+    "keyMetrics": {
+      "firstContentfulPaint": "1.1 s",
+      "largestContentfulPaint": "1.4 s",
+      "totalBlockingTime": "310 ms",
+      "cumulativeLayoutShift": "0",
+      "speedIndex": "1.2 s"
+    }
+  },
+  {
+    "run": "lh-mobile-3.json",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "lighthouseVersion": "13.7.0",
+    "fetchTime": "2026-12-05T20:00:58.998Z",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92
+    },
+    "keyMetrics": {
+      "firstContentfulPaint": "1.1 s",
+      "largestContentfulPaint": "1.4 s",
+      "totalBlockingTime": "170 ms",
+      "cumulativeLayoutShift": "0",
+      "speedIndex": "1.1 s"
+    }
+  },
+  {
+    "run": "lh-desktop-1.json",
+    "formFactor": "desktop",
+    "throttlingMethod": "simulate",
+    "lighthouseVersion": "13.7.0",
+    "fetchTime": "2026-12-05T20:01:18.334Z",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92
+    },
+    "keyMetrics": {
+      "firstContentfulPaint": "0.2 s",
+      "largestContentfulPaint": "0.3 s",
+      "totalBlockingTime": "0 ms",
+      "cumulativeLayoutShift": "0.003",
+      "speedIndex": "0.3 s"
+    }
+  },
+  {
+    "run": "lh-desktop-2.json",
+    "formFactor": "desktop",
+    "throttlingMethod": "simulate",
+    "lighthouseVersion": "13.7.0",
+    "fetchTime": "2026-12-05T20:01:34.242Z",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92
+    },
+    "keyMetrics": {
+      "firstContentfulPaint": "0.2 s",
+      "largestContentfulPaint": "0.3 s",
+      "totalBlockingTime": "0 ms",
+      "cumulativeLayoutShift": "0.004",
+      "speedIndex": "0.3 s"
+    }
+  }
+]

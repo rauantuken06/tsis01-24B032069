@@ -1,0 +1,32 @@
+[
+  {
+    "id": "AC-09/AC-10 experience order+content",
+    "pass": true,
+    "detail": "[{\"status\":\"Current\",\"role\":\"Backend Developer Intern\",\"place\":\"Soup, Astana\"},{\"status\":\"2026, about three months\",\"role\":\"Full-Stack and Android Developer\",\"place\":\"ItDevGroup, Almaty\"}]"
+  },
+  {
+    "id": "AC-17 education order+content",
+    "pass": true,
+    "detail": "[\"Kazakh-British Technical University (KBTU)\",\"School-Gymnasium No. 86 named after Gabit Musurepov\"]"
+  },
+  {
+    "id": "AC-11 project cards order+status",
+    "pass": true,
+    "detail": "[{\"title\":\"Soup Multi-LoRA\",\"status\":\"Completed\"},{\"title\":\"Alyp-Satu\",\"status\":\"In development\"},{\"title\":\"ai-word-helper\",\"status\":\"Completed\"},{\"title\":\"Training-Run-Monitor\",\"status\":\"Completed\"}]"
+  },
+  {
+    "id": "AC-20 plans text matches inventory",
+    "pass": true,
+    "detail": "actual=\"My goal is to grow as a backend and full-stack developer.\""
+  },
+  {
+    "id": "AC-21 touch interaction (tap selects key)",
+    "pass": false,
+    "detail": "selected=cpp"
+  },
+  {
+    "id": "AC-25 3D pauses off-screen/hidden-tab",
+    "pass": true,
+    "detail": "frozenOffscreen=true frozenHiddenTab=true"
+  }
+]
