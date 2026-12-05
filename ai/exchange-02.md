@@ -3,7 +3,8 @@ id: 2
 date: 2026-12-01
 tool: Claude Code (VS Code extension)
 model: Claude Opus 5.5 (claude-opus-5-5)
-stage: implementation
+stage: content
+stage_note: "Corrected 2026-12-06 (T7 AI-evidence audit): the original label was 'implementation', but this exchange produced the content & privacy inventory document, not code. Prompt and response below are unchanged from the original record."
 ---
 ## Prompt summary
 

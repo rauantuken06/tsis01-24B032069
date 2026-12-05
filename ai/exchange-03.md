@@ -3,7 +3,8 @@ id: 3
 date: 2026-12-01
 tool: Claude Code (VS Code extension)
 model: Claude Opus 5.5 (claude-opus-5-5)
-stage: testing
+stage: design
+stage_note: "Corrected 2026-12-06 (T7 AI-evidence audit): the original label was 'testing', but this exchange produced the architecture/design document and UML diagrams, not test execution. Prompt and response below are unchanged from the original record."
 ---
 ## Prompt summary
 
