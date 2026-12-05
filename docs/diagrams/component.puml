@@ -1,13 +1,14 @@
 @startuml component
 ' Rauan Tuken — Developer Portfolio
-' TSIS #01, T3 draft v0.2 (2026-12-01). Render with UTF-8 (-charset UTF-8).
+' TSIS #01, draft v0.3 (WebGL redesign, 2026-12-02). Render with UTF-8 (-charset UTF-8).
 !pragma layout smetana
-title Rauan Tuken — Developer Portfolio\nComponent diagram (T3 draft v0.2)
+title Rauan Tuken — Developer Portfolio\nComponent diagram (draft v0.3, WebGL redesign)
 skinparam shadowing false
 skinparam componentStyle rectangle
 
-cloud "InfinityFree\nstatic HTTPS hosting" as Host
-cloud "GitHub / Vercel\n(external links only)" as External
+cloud "InfinityFree\nstatic HTTPS hosting\n(contents of dist/)" as Host
+[Vite 8.4.1 build (development only)\nsrc/ -> dist/, hashed files,\nlazy 3D chunk] as Build
+cloud "GitHub / Telegram / Vercel\n(external links only)" as External
 
 node "Visitor's browser" {
 
@@ -18,33 +19,42 @@ node "Visitor's browser" {
     package "main: 9 sections (one element per data-section)" as Main9 {
       [intro\ndata-section="intro"\nhero, photo, GitHub button] as S_intro
       [education\ndata-section="education"] as S_education
-      [subjects\ndata-section="subjects"\nskill keyboard + 8 KBTU courses] as S_subjects
+      [subjects\ndata-section="subjects"\nWebGL stage + HTML skill keys\n+ description panel + 8 KBTU courses] as S_subjects
       [experience\ndata-section="experience"\ntimeline] as S_experience
       [activities\ndata-section="activities"] as S_activities
       [projects\ndata-section="projects"\n3 interactive cards] as S_projects
       [plans\ndata-section="plans"] as S_plans
-      [contact\ndata-section="contact"\nGitHub link only] as S_contact
+      [contact\ndata-section="contact"\nGitHub and Telegram links] as S_contact
       [privacy\ndata-section="privacy"\nprivacy statement] as S_privacy
     }
 
     [Footer] as Footer
   }
 
-  [src/css/styles.css\ntokens, layout, 3D keyboard,\nmotion tiers, no-js styles] as CSS
-  [src/assets/profile-photo.webp\n600 x 1065 px, 29.1 KB] as Photo
+  [src/css/styles.css\ntokens, layout, HTML keyboard fallback,\nmotion tiers, no-js styles] as CSS
+  [src/assets/fonts/geologica-var.woff2\nSIL OFL, self-hosted] as Font
+  [src/assets/projects/training-run-monitor.webp\nproject preview] as Preview
+  [src/assets/profile-photo-480.webp + -720.webp\nresponsive srcset, 29.8 / 47.2 KB] as Photo
 
-  package "src/js (ES modules, no dependencies)" {
+  package "src/js (ES modules, bundled by Vite)" {
     [main.js\nbootstrap + error isolation] as MainJs
     [i18n.js\nLanguageController] as I18n
     [translations.js\nen / kk / ru dictionary] as Dict
     [storage.js\nsafe localStorage wrapper] as Store
     [motion.js\ntier: full / lite / static] as Motion
     [navigation.js\nmenu + active link] as Nav
-    [skill-keyboard.js\nkeys + description panel] as Keys
+    [skill-keyboard.js\nHTML keys (source of truth)\n+ description panel + lazy loader] as Keys
     [particles.js\ncanvas 2D particles] as Particles
     [reveal.js\nsection transitions + timeline] as Reveal
     [project-cards.js\npointer tilt + glow] as Cards
     [easter-egg.js\noptional] as Egg
+  }
+
+  package "keyboard3d/ (lazy chunk)" as K3dPkg {
+    [index.js\nrenderer, camera, lights,\ninput, render loop] as K3d
+    [geometry.js + layout.js\nprocedural keycaps, case, plate] as K3dGeo
+    [icons.js\nSVG -> texture atlas\n(4 logos + 7 original symbols)] as K3dIcons
+    [three 0.187.0\n(Three.js, MIT)] as Three
   }
 
   database "localStorage\nkey: portfolio.lang" as LS
@@ -54,6 +64,9 @@ Host --> Page : serves static files (HTTPS)
 Page ..> CSS : link
 Page ..> MainJs : script type=module
 S_intro ..> Photo : img (alt in 3 languages)
+S_projects ..> Preview : img (alt in 3 languages)
+CSS ..> Font : @font-face
+Build ..> Host : upload dist/ contents
 
 MainJs --> I18n : start first
 MainJs --> Motion
@@ -74,6 +87,13 @@ I18n --> Footer
 Nav --> Header
 Nav ..> Main9 : anchor targets (9 sections)
 Keys --> S_subjects
+Keys --> K3d : import() near the section;\nsetSelected / setHover
+K3d --> Keys : onPick(id) / onFail
+K3d --> S_subjects : canvas (aria-hidden)
+K3d --> K3dGeo
+K3d --> K3dIcons
+K3d ..> Three
+K3d ..> Motion : reads tier
 Keys --> I18n : localized key descriptions
 Reveal --> Main9 : section transitions
 Reveal --> S_experience : timeline animation
@@ -89,10 +109,17 @@ Egg ..> Particles : one-time effect
 
 S_intro ..> External : GitHub profile
 S_projects ..> External : repositories, Vercel demo
-S_contact ..> External : GitHub profile
+S_contact ..> External : GitHub profile, Telegram profile
 
 note right of LS
   Only stored value: "en", "kk" or "ru".
   No cookies, analytics or tracking.
+end note
+
+note bottom of K3dPkg
+  Loaded only when WebGL 2 works and the subjects
+  section is near the viewport. Rendering pauses
+  off-screen and in hidden tabs. Any failure removes
+  the stage; the HTML keyboard stays (AC-24).
 end note
 @enduml

@@ -13,6 +13,7 @@ actor "Technical\ninterviewer" as Interviewer
 actor "Motion-sensitive /\nassistive-technology user" as A11y
 actor "Course instructor /\nautomated grader" as Grader
 actor "GitHub" as GitHub <<external system>>
+actor "Telegram" as Telegram <<external system>>
 actor "Vercel\n(project demo)" as Vercel <<external system>>
 
 Recruiter --|> Visitor
@@ -31,7 +32,7 @@ rectangle "Static single-page portfolio (InfinityFree, HTTPS)" {
   usecase "Explore project cards\n(US-06)" as UC_Proj
   usecase "Open repository\nor live demo" as UC_Repo
   usecase "Read interests and\ncareer plans (US-10)" as UC_Plans
-  usecase "Contact via GitHub\n(US-08)" as UC_Contact
+  usecase "Contact via GitHub\nor Telegram (US-08)" as UC_Contact
   usecase "Read privacy statement\n(US-08)" as UC_Privacy
   usecase "Use reduced-motion /\nstatic version" as UC_Static
   usecase "Trigger optional\nEaster egg" as UC_Egg
@@ -59,6 +60,7 @@ UC_Egg ..> UC_Keys : <<extend>>
 
 UC_Intro --> GitHub
 UC_Contact --> GitHub
+UC_Contact --> Telegram
 UC_Repo --> GitHub
 UC_Repo --> Vercel
 

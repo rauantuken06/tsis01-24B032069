@@ -16,9 +16,9 @@
       [View GitHub profile]
     } | {+
       .
-      profile-photo.webp
+      profile-photo-480.webp / -720.webp (srcset)
       300 x 375 frame (4:5)
-      alt: Portrait photo of Rauan Tuken
+      alt: Photo of Rauan Tuken on a city street at night
       .
     }
   }
@@ -50,13 +50,18 @@
   }
   {^"experience (data-section=experience) — animated vertical timeline"
     | <b>Soup, Astana — Backend Developer Intern — [Current]
-    | <b>ItDevGroup, Almaty — Full-Stack and Android Developer — 2026, about six months
+    | <b>ItDevGroup, Almaty — Full-Stack and Android Developer — 2026, about three months
   }
   {^"activities (data-section=activities)"
     [Basketball] | [Gym training] | [Video games: Metro Exodus, Red Dead Redemption 2, Cyberpunk 2077]
   }
-  {^"projects (data-section=projects) — interactive cards, 3 columns"
-    {+ <b>Alyp-Satu
+  {^"projects (data-section=projects) — interactive cards, full-width feature then 3 columns"
+    {+ <b>Soup Multi-LoRA (full width, first)
+       Multi-LoRA backend on a shared frozen Qwen3-0.6B (description)
+       Stats: 1.3268 score | 692 tests | 2x Tesla T4 | 4/4 scenarios
+       Static architecture diagram (inline SVG): base model + adapters
+       [Completed]
+       [View repository] } | {+ <b>Alyp-Satu
        C2C marketplace (description)
        Planned features ...
        [In development]
@@ -74,7 +79,7 @@
     My goal is to grow as a backend and full-stack developer.
   }
   {^"contact (data-section=contact)"
-    You can see my work and contact me through GitHub. | [View GitHub profile]
+    You can see my work and contact me through GitHub or Telegram. | [View GitHub profile] [Open Telegram profile]
   }
   {^"privacy (data-section=privacy)"
     Privacy statement: no cookies, analytics, trackers or forms;

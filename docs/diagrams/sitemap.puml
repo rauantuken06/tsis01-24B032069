@@ -21,17 +21,18 @@ Timeline: Soup, then ItDevGroup;
 ***:activities (data-section="activities")
 Basketball, gym training, video games;
 ***:projects (data-section="projects")
-Alyp-Satu, ai-word-helper,
+Soup Multi-LoRA, Alyp-Satu, ai-word-helper,
 Training-Run-Monitor;
 ***:plans (data-section="plans")
 Backend and full-stack goal;
 ***:contact (data-section="contact")
-GitHub profile only;
+GitHub profile, Telegram profile;
 ***:privacy (data-section="privacy")
 Privacy statement;
 ** Footer
 ** External links (new tab)
 *** GitHub profile
-*** 3 project repositories
+*** Telegram profile
+*** 4 project repositories
 *** Training-Run-Monitor demo (Vercel)
 @endwbs

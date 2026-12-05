@@ -1,0 +1,11 @@
+# Dependencies (restored with `npm ci` from package-lock.json)
+node_modules/
+
+# Production build output (upload the contents of dist/ to InfinityFree htdocs)
+dist/
+
+# Local tooling
+.vite/
+*.log
+.DS_Store
+Thumbs.db

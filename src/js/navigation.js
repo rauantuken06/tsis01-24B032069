@@ -9,7 +9,8 @@ export function initNavigation() {
   if (!header || !toggle || !nav) return;
 
   const label = toggle.querySelector('[data-i18n]');
-  const mobile = window.matchMedia('(max-width: 768px)');
+  // Same breakpoint as the menu button in styles.css (full navigation ≥ 1200 px).
+  const mobile = window.matchMedia('(max-width: 1199px)');
 
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   const setOpen = (open) => {

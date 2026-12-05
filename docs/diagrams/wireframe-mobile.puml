@@ -21,7 +21,7 @@
   }
   ==
   {^"intro (data-section=intro)"
-    {+ profile-photo.webp
+    {+ profile-photo-480.webp (srcset)
        240 x 300 frame }
     <b>Rauan Tuken
     Information Systems student at KBTU.
@@ -54,6 +54,9 @@
     [Video games]
   }
   {^"projects (data-section=projects) — stacked cards"
+    {+ <b>Soup Multi-LoRA — [Completed]
+       stats + architecture diagram
+       [View repository] }
     {+ <b>Alyp-Satu — [In development]
        [View repository] }
     {+ <b>ai-word-helper — [Completed]
@@ -67,6 +70,7 @@
   }
   {^"contact (data-section=contact)"
     [View GitHub profile]
+    [Open Telegram profile]
   }
   {^"privacy (data-section=privacy)"
     Privacy statement (short)

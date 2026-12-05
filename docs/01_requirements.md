@@ -2,10 +2,10 @@
 
 **Project:** Rauan Tuken — Developer Portfolio
 **Assignment:** Software Engineering TSIS #01, stage T1 (Requirements Baseline and Agile Plan)
-**Status:** Draft baseline v0.2 (T3 design-driven changes applied, see Change log), prepared for supervisor review. Not yet approved.
+**Status:** Draft baseline v0.3 (WebGL redesign changes approved by the student on 2026-12-02, see Change log), prepared for supervisor review. Not yet approved by the supervisor.
 **Machine-readable copy:** [requirements.csv](requirements.csv) (same IDs, priorities and iterations).
 
-The product is a static, single-page, multilingual (Kazakh, Russian, English) portfolio website for Rauan Tuken, an Information Systems student at Kazakh-British Technical University (KBTU). It is built with semantic HTML5, CSS3 and vanilla JavaScript and is hosted for free on InfinityFree with HTTPS.
+The product is a static, single-page, multilingual (Kazakh, Russian, English) portfolio website for Rauan Tuken, an Information Systems student at Kazakh-British Technical University (KBTU). It is built with semantic HTML5, CSS3 and vanilla JavaScript, uses Three.js (WebGL) for an interactive 3D skill keyboard, is bundled into static files with Vite and is hosted for free on InfinityFree with HTTPS.
 
 ## Target audience
 
@@ -48,23 +48,23 @@ The product is a static, single-page, multilingual (Kazakh, Russian, English) po
 | FR-03 | When the language changes, the script sets `<html lang>` to `kk`, `ru` or `en` and updates `document.title` and `<meta name="description">` to the text for that language. | Must | 1 |
 | FR-04 | A sticky header shows navigation links to all nine sections. At widths of 768 px and below, the links are hidden behind a menu button that uses `aria-expanded` and closes after a link is selected. | Should | 1 |
 | FR-05 | The intro section shows the full name (Rauan Tuken), the current role (Information Systems student at KBTU, Backend Developer Intern at Soup), the career goal (backend and full-stack development) and a link to the GitHub profile `https://github.com/rauantuken06`. | Must | 1 |
-| FR-06 | The education section lists Kazakh-British Technical University (major: Information Systems) and School-Gymnasium No. 86 named after Gabit Musurepov. The subjects section lists the eight KBTU courses confirmed by the student as visible text. It also shows the confirmed technologies as an interactive skill keyboard: each key shows a localized description of where the technology was studied or used, and no skill levels are shown. | Must | 2 |
-| FR-07 | The experience section lists two entries in reverse chronological order: (1) Backend Developer Intern, Soup, Astana (current); (2) Full-Stack and Android Developer, ItDevGroup, Almaty, about six months in 2026. Each entry shows role, company, city and period. | Must | 2 |
-| FR-08 | The projects section shows three project cards: Alyp-Satu (status: in development), ai-word-helper and Training-Run-Monitor (a tool for monitoring AI/ML model training). Each card shows a title, a short description, a status label and, if the repository is public, an HTTPS link to it. A card may also show an HTTPS link to a live demo (Training-Run-Monitor). | Must | 2 |
+| FR-06 | The education section lists Kazakh-British Technical University (major: Information Systems) and School-Gymnasium No. 86 named after Gabit Musurepov. The subjects section lists the eight KBTU courses confirmed by the student as visible text. It also shows the confirmed technologies as an interactive 3D skill keyboard rendered with WebGL, with a technology icon on each skill keycap (or an original symbol where no suitable icon may be used). An HTML version of the keyboard with all 11 keys is always present and stays in sync with the 3D view. Each key shows a localized description of where the technology was studied or used, and no skill levels are shown. | Must | 2 |
+| FR-07 | The experience section lists two entries in reverse chronological order: (1) Backend Developer Intern, Soup, Astana (current); (2) Full-Stack and Android Developer, ItDevGroup, Almaty, about three months in 2026. Each entry shows role, company, city and period. | Must | 2 |
+| FR-08 | The projects section shows four project cards, in this order: Soup Multi-LoRA (status: completed; a multi-LoRA fine-tuning backend submitted to the Soup Backend Kaggle competition), Alyp-Satu (status: in development), ai-word-helper and Training-Run-Monitor (a tool for monitoring AI/ML model training). Each card shows a title, a short description, a status label and, if the repository is public, an HTTPS link to it. A card may also show an HTTPS link to a live demo (Training-Run-Monitor) or verified technical metrics and a static architecture diagram drawn with inline SVG (Soup Multi-LoRA). | Must | 2 |
 | FR-09 | The activities section lists basketball, gym training and video games (Metro Exodus, Red Dead Redemption 2, Cyberpunk 2077). The plans section describes the career goal of becoming a backend and full-stack developer. | Must | 2 |
-| FR-10 | The contact section offers the public GitHub profile as the only contact method. The privacy section explains that the site has no forms, cookies, analytics or third-party trackers, and that `localStorage` stores only the language choice. | Must | 1 |
+| FR-10 | The contact section offers the public GitHub profile and the student's public Telegram profile as the only contact methods; no other contact method (email, phone, forms, social network) is shown. The privacy section explains that the site has no forms, cookies, analytics or third-party trackers, no embedded Telegram widget or script, and that `localStorage` stores only the language choice. | Must | 1 |
 
 ### Non-functional requirements (8)
 
 | ID | Category | Requirement (measurable) | Priority | Iteration |
 |---|---|---|---|---|
-| NFR-01 | Performance | Lighthouse Performance score is at least 90 in mobile mode, and the total transferred page weight is at most 1 MB. The particle background uses at most 80 particles on desktop and 30 on mobile, and its animation pauses when the browser tab is hidden. | Should | 2 |
-| NFR-02 | Accessibility | Lighthouse Accessibility score is at least 90; text contrast is at least 4.5:1 (WCAG 2.1 AA); all interactive elements work with the keyboard and show a visible focus outline; every `<img>` has a non-empty `alt` attribute. With `prefers-reduced-motion: reduce`, non-essential animation is turned off, and no animation or visual effect hides essential content. | Must | 2 |
+| NFR-01 | Performance | Lighthouse Performance score is at least 90 in mobile mode, and the total transferred page weight is at most 1 MB, including the lazily loaded 3D scene, its icons and fonts. The particle background uses at most 80 particles on desktop and 30 on mobile, and its animation pauses when the browser tab is hidden. The 3D keyboard code loads only when the subjects section approaches the viewport. Its renderer uses a device pixel ratio of at most 2 on desktop and 1.5 on mobile, keycap textures of at most 256 × 256 px and at most 60 draw calls per frame, and it renders no frames while the tab is hidden or the scene is outside the viewport. | Should | 2 |
+| NFR-02 | Accessibility | Lighthouse Accessibility score is at least 90; text contrast is at least 4.5:1 (WCAG 2.1 AA); all interactive elements work with the keyboard and show a visible focus outline; every `<img>` has a non-empty `alt` attribute. With `prefers-reduced-motion: reduce`, non-essential animation is turned off, and no animation or visual effect hides essential content; the 3D keyboard shows a still frame without camera movement, idle animation or keypress animation, and selection changes are shown instantly. | Must | 2 |
 | NFR-03 | Responsiveness | At viewport widths of 375 px, 768 px and 1280 px, in all three languages, `document.documentElement.scrollWidth` is not greater than the viewport width (no horizontal scrolling) and no text overlaps. | Must | 1 |
 | NFR-04 | Security and link integrity | The site is served only over HTTPS on InfinityFree. All asset and link URLs are relative or use `https://`. The browser console shows 0 mixed-content warnings, and a link check finds 0 broken links and 0 missing assets (HTTP 404). | Must | 1 |
 | NFR-05 | Web standards | The page declares `<meta charset="UTF-8">` and a viewport meta tag, has a meaningful title in each language, and passes the W3C HTML validator with 0 errors. | Must | 1 |
-| NFR-06 | Privacy | The published page and repository contain no private email address, phone number, home address or student ID. The site sets no cookies and loads no third-party scripts, fonts or trackers (0 third-party requests in the DevTools Network tab). | Must | 1 |
-| NFR-07 | Maintainability | The site uses only HTML5, CSS3 and vanilla JavaScript, with no frameworks, build tools or package dependencies. All translations are stored in one dictionary with identical key sets for kk, ru and en (100 % key coverage, checked by a small script or manual comparison). | Must | 1 |
+| NFR-06 | Privacy | The published page and repository contain no private email address, phone number, home address or student ID. The site sets no cookies and loads no scripts, fonts, images or trackers from other servers (0 third-party requests in the DevTools Network tab). Open-source code, fonts and icons are allowed only when they are stored in the repository or bundled at build time, served from the site's own origin and listed in `LICENSES.md`. | Must | 1 |
+| NFR-07 | Maintainability | The site uses semantic HTML5, CSS3 and vanilla JavaScript ES modules, with no UI frameworks (such as React, Vue or Next.js). It has exactly one runtime dependency, `three` (Three.js), bundled at build time, and one build-only dependency, `vite`. Both versions are pinned exactly in `package.json`, the lockfile is kept in the repository, and no code is loaded from a CDN at runtime. All translations are stored in one dictionary with identical key sets for kk, ru and en (100 % key coverage, checked by a small script or manual comparison). | Must | 1 |
 | NFR-08 | Compatibility | The page works without layout or script errors in the current versions of Chrome, Firefox and Edge on desktop and in Chrome on Android or Safari on iOS. With JavaScript disabled, the content is still readable in the default language. | Should | 2 |
 
 ### User stories (10)
@@ -84,7 +84,7 @@ Each story links to one parent functional requirement.
 | US-09 | FR-06 | As a recruiter or the course instructor, I want to see Rauan's education and the subjects of the study programme, so that I can understand Rauan's academic background. | Must | 2 |
 | US-10 | FR-09 | As a visitor who wants to know the person behind the profile, I want to read about Rauan's activities and future plans, so that I can see Rauan's interests and career direction. | Must | 2 |
 
-### Acceptance criteria (23)
+### Acceptance criteria (26)
 
 Each acceptance criterion links to one parent user story and uses Given / When / Then.
 
@@ -98,21 +98,24 @@ Each acceptance criterion links to one parent user story and uses Given / When /
 | AC-06 | US-03 | **Given** a 375 px wide viewport, **when** the visitor taps the menu button and then a section link, **then** the menu opens with `aria-expanded="true"`, the page scrolls to the selected section, and the menu closes with `aria-expanded="false"`. |
 | AC-07 | US-04 | **Given** a 1280 × 800 desktop viewport, **when** the page first loads, **then** the name, current role, career goal and GitHub link of the intro section are visible without scrolling. |
 | AC-08 | US-04 | **Given** the intro section, **when** the visitor activates the GitHub link, **then** it opens `https://github.com/rauantuken06` in a new tab, and the link has `rel="noopener noreferrer"`. |
-| AC-09 | US-05 | **Given** the experience section, **when** it is displayed, **then** it contains exactly two entries in this order: Soup (Backend Developer Intern, Astana, current) and ItDevGroup (Full-Stack and Android Developer, Almaty, about six months, 2026). |
+| AC-09 | US-05 | **Given** the experience section, **when** it is displayed, **then** it contains exactly two entries in this order: Soup (Backend Developer Intern, Astana, current) and ItDevGroup (Full-Stack and Android Developer, Almaty, about three months, 2026). |
 | AC-10 | US-05 | **Given** the experience section in kk, ru and en, **when** it is compared with the approved content inventory in `docs/02_content_privacy.md`, **then** each entry shows role, company, city and period, and there are 0 claims that are not in the inventory. |
-| AC-11 | US-06 | **Given** the projects section, **when** it is displayed in any language, **then** it shows exactly three cards (Alyp-Satu, ai-word-helper, Training-Run-Monitor), each with a title, a description and a status label, and Alyp-Satu is labelled "in development" in the current language. |
+| AC-11 | US-06 | **Given** the projects section, **when** it is displayed in any language, **then** it shows exactly four cards, in this order (Soup Multi-LoRA, Alyp-Satu, ai-word-helper, Training-Run-Monitor), each with a title, a description and a status label, and Alyp-Satu is labelled "in development" in the current language. |
 | AC-12 | US-06 | **Given** a project card, **when** a link check is run, **then** every repository link uses `https://` and returns HTTP 200, and a card for a private or unpublished repository has no link (0 broken links). |
 | AC-13 | US-07 | **Given** the page is loaded, **when** the grader queries `[data-section="…"]` for each of the nine required values, **then** each query returns exactly one element. |
 | AC-14 | US-07 | **Given** the page in each of the three languages, **when** each required section is inspected, **then** it has a visible heading with non-empty text and non-empty body content (0 empty sections). |
-| AC-15 | US-08 | **Given** the contact section and the full page source, **when** they are searched for email addresses, phone numbers and student ID patterns, **then** there are 0 matches, and the GitHub profile link is the only contact method. |
+| AC-15 | US-08 | **Given** the contact section and the full page source, **when** they are searched for email addresses, phone numbers and student ID patterns, **then** there are 0 matches, and the GitHub profile link and the Telegram profile link are the only contact methods. |
 | AC-16 | US-08 | **Given** the privacy section in each language, **when** the visitor reads it and opens the DevTools Network and Application tabs, **then** the text states that there are no forms, cookies, analytics or trackers, the browser shows 0 cookies and 0 third-party requests, and `localStorage` contains only the language key. |
 | AC-17 | US-09 | **Given** the education section in each of the three languages, **when** it is displayed, **then** it contains exactly two entries in this order: Kazakh-British Technical University (major: Information Systems) and School-Gymnasium No. 86 named after Gabit Musurepov. |
 | AC-18 | US-09 | **Given** the subjects section in each of the three languages, **when** it is compared with the student-confirmed subject list in `docs/02_content_privacy.md`, **then** the number of listed subjects equals the number on the confirmed list, every subject is translated (0 untranslated items), and there are 0 subjects that are not on the list. |
 | AC-19 | US-10 | **Given** the activities section in each of the three languages, **when** it is displayed, **then** it lists exactly three activities (basketball, gym training, video games), and the video games item names Metro Exodus, Red Dead Redemption 2 and Cyberpunk 2077. |
 | AC-20 | US-10 | **Given** the plans section in each of the three languages, **when** it is compared with the approved content inventory in `docs/02_content_privacy.md`, **then** it names backend development and full-stack development as career goals and contains 0 dates, employers or achievements that are not in the inventory. |
-| AC-21 | US-09 | **Given** the subjects section in any of the three languages, **when** the visitor activates each of the 11 skill keys with the mouse, by touch and with the keyboard (Tab and arrow keys to move, Enter or Space to select), **then** all 11 keys are reachable and selectable, the selected key has `aria-pressed="true"`, and the description panel shows that key's description in the current language. |
+| AC-21 | US-09 | **Given** the subjects section in any of the three languages, **when** the visitor activates each of the 11 skill keys with the mouse, by touch and with the keyboard (Tab and arrow keys to move, Enter or Space to select), **then** all 11 keys are reachable and selectable, the selected key has `aria-pressed="true"`, and the description panel shows that key's description in the current language. When WebGL is available, clicking or tapping a 3D keycap selects the same skill as its HTML key, and the selected skill is highlighted in both views. |
 | AC-22 | US-09 | **Given** JavaScript is disabled, **when** the page is loaded, **then** the subjects section shows all 8 KBTU courses and all 11 skill key descriptions as visible English text. |
 | AC-23 | US-03 | **Given** `prefers-reduced-motion: reduce` and a 375 px wide viewport, **when** the page is loaded and scrolled from top to bottom, **then** no particle animation runs, no element moves or tilts, and all 9 sections are visible without waiting for any animation. |
+| AC-24 | US-09 | **Given** WebGL is unavailable or the 3D keyboard code fails to load, **when** the subjects section is displayed, **then** the HTML keyboard shows all 11 keys, every key can be selected as described in AC-21, and the section shows no empty canvas area. |
+| AC-25 | US-03 | **Given** the 3D keyboard is running, **when** the subjects section is scrolled out of the viewport or the browser tab is hidden, **then** the 3D scene renders 0 frames until it is visible again. |
+| AC-26 | US-03 | **Given** the production build is served and the page is scrolled to the end at 375 px and at 1280 px with the browser cache disabled, **when** the DevTools Network tab is checked, **then** the total transferred size, including the 3D keyboard code, icons and fonts, is at most 1 MB and every request goes to the site's own origin. |
 
 ### Traceability summary
 
@@ -121,19 +124,19 @@ Each acceptance criterion links to one parent user story and uses Given / When /
 | FR-01 | US-07 | AC-13, AC-14 | NFR-05 |
 | FR-02 | US-01 | AC-01, AC-02 | NFR-07 |
 | FR-03 | US-02 | AC-03, AC-04 | NFR-05 |
-| FR-04 | US-03 | AC-05, AC-06, AC-23 | NFR-02, NFR-03 |
+| FR-04 | US-03 | AC-05, AC-06, AC-23, AC-25, AC-26 | NFR-01, NFR-02, NFR-03 |
 | FR-05 | US-04 | AC-07, AC-08 | NFR-04 |
-| FR-06 | US-09 | AC-17, AC-18, AC-21, AC-22 | NFR-02, NFR-06, NFR-08 |
+| FR-06 | US-09 | AC-17, AC-18, AC-21, AC-22, AC-24 | NFR-01, NFR-02, NFR-06, NFR-07, NFR-08 |
 | FR-07 | US-05 | AC-09, AC-10 | NFR-06 |
 | FR-08 | US-06 | AC-11, AC-12 | NFR-04 |
 | FR-09 | US-10 | AC-19, AC-20 | NFR-06 |
 | FR-10 | US-08 | AC-15, AC-16 | NFR-06 |
 
-Every functional requirement has one user story, and every user story has at least two acceptance criteria (US-03 and US-09 have more since the T3 design changes).
+Every functional requirement has one user story, and every user story has at least two acceptance criteria (US-03 and US-09 have more since the T3 design changes and the WebGL redesign).
 
 ## Constraints
 
-- **Technology:** static single page; semantic HTML5, CSS3 and vanilla JavaScript only; no frameworks, build tools or npm dependencies.
+- **Technology:** static single page; semantic HTML5, CSS3 and vanilla JavaScript ES modules; no UI frameworks. Exactly one runtime dependency (Three.js, for the 3D keyboard) and one build-only dependency (Vite), both pinned exactly; the build output is plain static files.
 - **Architecture:** no backend, no database, no server-side code, no authentication.
 - **Hosting:** free InfinityFree plan with HTTPS; no paid services, domains or plugins.
 - **Languages:** complete Kazakh, Russian and English content; no mixed-language sections.
@@ -155,6 +158,7 @@ Every functional requirement has one user story, and every user story has at lea
 | R6 | Broken or insecure links (HTTP, private repositories, renamed repositories). | Medium | Medium | Only link public HTTPS resources; run a link check before release (NFR-04, AC-12). |
 | R7 | Scope creep (contact form, blog, theme switcher, animations) delays the core work. | Medium | Medium | Follow the prioritised backlog; new ideas go to the "later" list and need supervisor approval. |
 | R8 | Limited time because of studies and the internship at Soup. | High | Medium | Two short iterations with must-have items first; grading-critical items (structure, language switch, metadata, HTTPS) are done in iteration 1. |
+| R9 | The WebGL keyboard is too heavy for low-end phones or is not supported by the browser (download size, GPU load, battery, lost WebGL context). | Medium | Medium | Load the 3D code only near the subjects section; cap pixel ratio, textures and draw calls; pause rendering when hidden (NFR-01, AC-25); keep the HTML keyboard as a complete fallback (AC-24); measure the bundle (AC-26). |
 
 ## Exclusions
 
@@ -163,9 +167,9 @@ The following are **not** part of this project:
 - Backend, server-side code, database, CMS or admin panel.
 - Login, registration or any authentication.
 - Contact forms, email sending, comments or guest books.
-- Cookies, analytics, tracking pixels, advertising or third-party scripts.
+- Cookies, analytics, tracking pixels, advertising, or scripts loaded from other servers.
 - Paid hosting, paid domains, paid templates or paid fonts.
-- Frameworks and libraries (React, Vue, Bootstrap, jQuery, etc.) and build tools.
+- UI frameworks and libraries (React, Vue, Next.js, Bootstrap, jQuery, etc.). The only exceptions are Three.js (bundled, for the 3D keyboard) and Vite (build only), see NFR-07.
 - A downloadable CV or any document with private contact details.
 - Private contact information, student ID or home address.
 - A light/dark theme switcher, blog, or languages other than kk, ru and en.
@@ -211,7 +215,23 @@ Priorities use MoSCoW: **Must** = required for the baseline and grading, **Shoul
 | 8 | T3 design changes: skill keyboard (FR-06, AC-21, AC-22), demo link (FR-08), reduced motion and motion levels (NFR-02, AC-23), particle budget (NFR-01) | Must |
 | 9 | Regression run of all iteration 1 acceptance criteria and final redeployment | Must |
 
-**Exit criteria:** all 23 acceptance criteria and 8 NFRs are checked and recorded in `docs/tests.csv`; final version is deployed over HTTPS.
+**Exit criteria:** AC-01 to AC-23 and 8 NFRs are checked and recorded in `docs/tests.csv`; final version is deployed over HTTPS.
+
+### Iteration 3 — WebGL skill keyboard and visual redesign
+
+**Goal:** replace the CSS 3D keyboard with a Three.js (WebGL) keyboard and refine the visual design, without weakening any earlier acceptance criterion. Approved by the student on 2026-12-02.
+
+| Order | Item | Priority |
+|---|---|---|
+| 1 | Before evidence: screenshots and a source snapshot of the first prototype | Must |
+| 2 | NFR-07 — Vite build setup with pinned `three` and `vite` versions and a lockfile | Must |
+| 3 | FR-06 / US-09 — WebGL skill keyboard with icons, synced with the HTML keyboard (AC-21, AC-24) | Must |
+| 4 | NFR-01 / US-03 — lazy loading, render limits and pausing (AC-25), measured bundle size (AC-26) | Should |
+| 5 | NFR-02 — reduced-motion still frame and accessible HTML keyboard (AC-21, AC-23) | Must |
+| 6 | Visual redesign of hero, projects, experience and background (all nine sections kept) | Should |
+| 7 | Regression run of AC-01 to AC-23 at 375 px and 1280 px in all three languages | Must |
+
+**Exit criteria:** all 26 acceptance criteria and 8 NFRs are checked and recorded in `docs/tests.csv`; before and after screenshots are stored in `docs/evidence/`.
 
 ### Later (Could — outside this baseline)
 
@@ -224,19 +244,19 @@ Priorities use MoSCoW: **Must** = required for the baseline and grading, **Shoul
 **Assumptions**
 
 - A1: English is the default language on the first visit (when nothing is saved in `localStorage`). *(Confirmed by the student in T3.)*
-- A2: The only public contact method is the GitHub profile. No email or phone is shown.
-- A3: The ItDevGroup period is shown as "about six months, 2026" until exact months are confirmed.
-- A4: Fonts are system fonts or self-hosted files, so no third-party font requests are made.
+- A2: The only public contact methods are the GitHub profile and the Telegram profile (added 2026-12-06, explicit student approval). No email or phone is shown.
+- A3: The ItDevGroup period is shown as "about three months, 2026" (corrected by the student on 2026-12-05 from the earlier "about six months") until exact months are confirmed.
+- A4: Fonts are system fonts or self-hosted files, so no third-party font requests are made. *(Since v0.3: one self-hosted OFL display font is allowed if it fits the performance budget.)*
 - A5: Project repository links are shown only for repositories that are public on GitHub.
 
 **Open questions for the student / supervisor**
 
 - Q1: Which university subjects should be listed in the `subjects` section? *(Answered in T2: eight KBTU courses, see `02_content_privacy.md`.)*
-- Q2: What are the exact start and end months at ItDevGroup? *(Still open; the site shows "about six months, 2026".)*
+- Q2: What are the exact start and end months at ItDevGroup? *(Still open; the duration was corrected by the student on 2026-12-05 to "about three months, 2026"; exact months remain unconfirmed.)*
 - Q3: Which project repositories are public, and what are their exact URLs? What short description should be used for ai-word-helper and Alyp-Satu? *(Answered in T2: all three repositories are public; descriptions and statuses are in `02_content_privacy.md`.)*
 - Q4: Should the default language be English, Kazakh or the browser language? *(Answered in T3: English is the confirmed default language.)*
 - Q5: Should the site include a profile photo? If yes, it needs alt text and permission for publication. *(Answered in T2: yes, the student's own photo, published with permission.)*
-- Q6: Is a professional network profile (for example, LinkedIn) allowed as a second public contact method? *(Answered in T2: no LinkedIn; GitHub is the only contact method.)*
+- Q6: Is a professional network profile (for example, LinkedIn) allowed as a second public contact method? *(Answered in T2: no LinkedIn; GitHub was the only contact method. Revisited 2026-12-06: the student explicitly approved adding their Telegram profile; LinkedIn is still not used. GitHub and Telegram are now the only two contact methods.)*
 
 ## Change log
 
@@ -246,3 +266,7 @@ Priorities use MoSCoW: **Must** = required for the baseline and grading, **Shoul
 | v0.1 | 2026-12-01 | T1 follow-up | Added US-09 (FR-06) and US-10 (FR-09) with AC-17 to AC-20. |
 | v0.1 | 2026-12-01 | T2 follow-up | Neutral wording in the audience table, user goals and US-04, US-05, US-06, US-09, US-10; "Cyberpunk 2077" in FR-09 and AC-19; notes on Q1–Q6. |
 | v0.2 | 2026-12-01 | T3 (proposals P1–P7, accepted by the student) | P1: FR-06 extended with the skill keyboard. P2: FR-08 allows an HTTPS demo link. P3: NFR-02 covers reduced motion and effects that must not hide content. P4: NFR-01 adds the particle budget. P5: new AC-21 and AC-22 (US-09) and AC-23 (US-03); US-03 reworded to cover motion-sensitive visitors (ID and AC-05, AC-06 unchanged). P6: keyboard text added to `02_content_privacy.md`. P7: English confirmed as the default language (A1, Q4). Backlog iteration 2 updated. |
+| v0.3 | 2026-12-02 | WebGL redesign (approved by the student) | FR-06: 3D skill keyboard rendered with WebGL, icons on keycaps, HTML keyboard always present and in sync. NFR-01: 1 MB includes the lazily loaded 3D scene; pixel ratio, texture, draw-call and pause limits. NFR-02: reduced-motion still frame. NFR-06: locally bundled open-source code, fonts and icons allowed; 0 third-party requests unchanged. NFR-07: Three.js (runtime) and Vite (build only) allowed with exact versions and a lockfile; still no UI frameworks. AC-21 extended (3D and HTML keys select the same skill). New AC-24 (US-09), AC-25 and AC-26 (US-03). New risk R9; constraints, exclusions, A4 and backlog iteration 3 updated. All earlier IDs kept; no criterion weakened. |
+| v0.3 | 2026-12-05 | Factual correction (requested by the student) | The ItDevGroup employment period was corrected from "about six months" to "about three months" in FR-07, AC-09, A3 and Q2. Job title, company, city and the "2026" year are unchanged; exact start/end months are still not confirmed (Q2 stays open). No requirement, user story or acceptance criterion was added, removed or weakened; only this factual value changed. Applied identically to `requirements.csv`, `02_content_privacy.md`, `diagrams/wireframe-desktop.puml`, `src/js/translations.js` (kk, ru, en) and the already-correct `src/index.html`. |
+| v0.3 | 2026-12-06 | New project added (requested by the student) | FR-08 and AC-11 extended from three to four project cards: Soup Multi-LoRA (completed, submitted to the Soup Backend Kaggle competition, repository `rauantuken06/soup-multi-lora`) is added as the first card. Facts (open-seed harness score 1.3268, 692 automated tests passed at the submitted commit, 2× NVIDIA Tesla T4 GPUs, all gates passed across all four harness scenarios) were verified directly against the public repository's README and `docs/progress.md` at tag `submission-v1` before publication; the hidden-seed competition ranking is explicitly stated as unknown. No existing FR, AC or US ID changed meaning; Alyp-Satu, ai-word-helper and Training-Run-Monitor are unchanged. Applied to `requirements.csv`, `02_content_privacy.md`, `03_design.md`, `diagrams/sitemap.puml`, `diagrams/wireframe-desktop.puml`, `diagrams/wireframe-mobile.puml`, `src/index.html`, `src/css/styles.css`, `src/js/translations.js` (kk, ru, en) and `LICENSES.md`. |
+| v0.3 | 2026-12-06 | Baseline change: second contact method added (requested by the student, explicit publication approval given) | FR-10 and AC-15 changed from "GitHub is the only contact method" to "GitHub and Telegram (`https://t.me/lololovich`) are the only two contact methods" — this reverses the T2 answer to Q6, which previously rejected any second contact method. A2 and Q6 updated to record the reversal and the date. AC-16 is unchanged and still requires 0 third-party requests, which also rules out any embedded Telegram widget or script. No student ID, email, phone number or other private data is added; the student's own public Telegram handle is not private data once they approve its publication. Applied to `requirements.csv`, `02_content_privacy.md`, `src/index.html`, `src/css/styles.css`, `src/js/translations.js` (kk, ru, en) and `LICENSES.md` (icon note). Baseline is now 10 FR, 8 NFR, 10 US, 26 AC — no ID added, removed or renumbered. |

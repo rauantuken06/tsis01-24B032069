@@ -2,11 +2,11 @@
 
 **Project:** Rauan Tuken — Interactive Developer Portfolio
 **Stage:** TSIS #01, T3 (Software Design and UML)
-**Status:** Draft v0.2 (requirement proposals P1–P7 accepted by the student and applied, 2026-12-01), prepared for supervisor review. Not approved. Nothing in this document has been implemented or tested yet.
+**Status:** Draft v0.3 (WebGL redesign approved by the student on 2026-12-02; see "WebGL skill keyboard and visual redesign (v0.3)"), prepared for supervisor review. Not approved by the supervisor. Sections marked *superseded* describe the T3/T4 design and are kept for traceability.
 **Date prepared:** 2026-12-01
 **Inputs:** [01_requirements.md](01_requirements.md), [requirements.csv](requirements.csv), [02_content_privacy.md](02_content_privacy.md), [LICENSES.md](../LICENSES.md)
 
-**Design inspiration.** The visual mood (dark space theme, glowing accents, an interactive keyboard of skills) is inspired by the public project `Naresh-Khatri/3d-portfolio` on GitHub. It is used **only** as inspiration. No source code, assets, layout, 3D models, texts or branding are copied. That project uses a WebGL-based 3D stack with libraries; this design uses an original layout, plain CSS 3D transforms and vanilla JavaScript (see AD-01).
+**Design inspiration.** The visual mood (dark space theme, glowing accents, an interactive keyboard of skills) is inspired by the public project `Naresh-Khatri/3d-portfolio` on GitHub. It is used **only** as inspiration. No source code, assets, layout, 3D models, texts or branding are copied. That project uses a WebGL-based 3D stack with libraries (Next.js, React, a 3D runtime and a ready-made keycap model). Since v0.3 this design also uses WebGL, through Three.js, but with original procedural geometry, original layout, colours and symbols, vanilla JavaScript and no UI framework (see AD-08). Its code, model, logos, sounds and page composition were inspected and not copied.
 
 ## Sitemap and wireframes
 
@@ -37,11 +37,11 @@ The portfolio is a **static, progressively enhanced single page**:
 
 1. **Content layer — HTML.** All essential content is written in semantic HTML in English (the default language). The page is complete and readable without JavaScript and without any animation (NFR-08).
 2. **Presentation layer — CSS.** One stylesheet with design tokens, a mobile-first layout, the CSS 3D skill keyboard and three motion tiers.
-3. **Behaviour layer — JavaScript.** Small ES modules (no libraries, no build step) add language switching, the mobile menu, the interactive keyboard, the particle background, section transitions and card effects. Every enhancement is optional: if one module fails, the content and the other modules still work.
+3. **Behaviour layer — JavaScript.** Small ES modules add language switching, the mobile menu, the interactive keyboard, the particle background, section transitions and card effects. Every enhancement is optional: if one module fails, the content and the other modules still work. *(Since v0.3: one runtime library, Three.js, is bundled by Vite into a lazily loaded chunk for the 3D keyboard; see AD-08 and AD-09.)*
 
 There is no backend, database, authentication, analytics, tracking, chat or multiplayer. The only data the page writes is the language choice in `localStorage`.
 
-### File structure (planned)
+### File structure (T3 plan, superseded by v0.3 — see "Files and build" below)
 
 ```text
 src/
@@ -61,7 +61,8 @@ src/
 │   ├── project-cards.js    # pointer tilt and focus glow on project cards
 │   └── easter-egg.js       # optional, original "hoop" Easter egg
 └── assets/
-    └── profile-photo.webp  # 600 × 1065 px, 29,826 bytes (existing)
+    ├── profile-photo-480.webp  # 480 × 600 px, 30,486 bytes
+    └── profile-photo-720.webp  # 720 × 900 px, 48,352 bytes
 ```
 
 The content of `src/` is uploaded to the InfinityFree `htdocs` folder. ES modules need an HTTP server: during development the page is opened through a local static server (for example `python -m http.server`), not with `file://`.
@@ -195,7 +196,7 @@ The keyboard label, panel hint, screen-reader instructions, group names and all 
 
 The first key is selected when the page loads, so the panel never looks empty.
 
-### 3D technique
+### 3D technique (CSS 3D — now used only by the HTML fallback keyboard)
 
 - `.keyboard` has `perspective: 1200px`; `.keyboard__deck` has `transform: rotateX(28deg) rotateZ(-8deg)` and `transform-style: preserve-3d` in the **full** tier.
 - Each key is a `<button>` with a key cap made from `box-shadow` layers (the visible "side" of the key) and `transform: translateZ(10px)`. Pressing changes it to `translateZ(2px)` and reduces the shadow.
@@ -239,7 +240,7 @@ The first key is selected when the page loads, so the panel never looks empty.
 
 ### Project cards (`project-cards.js`)
 
-- Three cards (Alyp-Satu, ai-word-helper, Training-Run-Monitor) show title, description, status badge and links **at all times**. There is no flip or hover-only content.
+- Four cards (Soup Multi-LoRA, Alyp-Satu, ai-word-helper, Training-Run-Monitor) show title, description, status badge and links **at all times**. There is no flip or hover-only content. Soup Multi-LoRA and Training-Run-Monitor are full-width feature cards; Soup Multi-LoRA additionally shows four verified metric stats and a static inline-SVG architecture diagram (no new image asset, no animation loop).
 - Full tier: the card tilts up to 6° towards the pointer, with a violet glow at the pointer position. It resets on `pointerleave`.
 - Keyboard: `:focus-within` gives the same glow. Links are normal `<a>` elements.
 - Status badges: "In development" (violet outline) and "Completed" (cyan outline), translated in all three languages.
@@ -342,7 +343,7 @@ Budget (uncompressed sizes; to be measured during the prototype):
 | `index.html` | ≤ 35 KB |
 | `styles.css` | ≤ 35 KB |
 | All JavaScript modules together (including the three-language dictionary) | ≤ 60 KB |
-| `profile-photo.webp` | 29.1 KB (existing) |
+| `profile-photo-480.webp` / `profile-photo-720.webp` (responsive `srcset`, only one is downloaded per device) | 29.8 KB / 47.2 KB |
 | Fonts, third-party files | 0 KB |
 | **Total page weight** | **≤ 160 KB** (requirement: ≤ 1 MB) |
 | Requests | ≤ 14 |
@@ -353,19 +354,114 @@ Budget (uncompressed sizes; to be measured during the prototype):
 - Animations use only `transform` and `opacity` (plus `box-shadow` on a key press).
 - Target: Lighthouse mobile Performance ≥ 90 and Accessibility ≥ 90 (not measured yet).
 
+## WebGL skill keyboard and visual redesign (v0.3)
+
+Approved by the student on 2026-12-02. Requirement changes: baseline v0.3 in `01_requirements.md` (FR-06, NFR-01, NFR-02, NFR-06, NFR-07, AC-21 extended; AC-24, AC-25, AC-26 added).
+
+### Architecture
+
+```text
+skill-keyboard.js (always)                     keyboard3d/ (lazy chunk, Three.js)
+┌──────────────────────────────┐   import()   ┌──────────────────────────────────────┐
+│ 11 HTML <button> keys        │ ───────────▶ │ index.js   renderer, camera, lights,  │
+│ aria-pressed, roving tabindex│              │            input, render loop         │
+│ description panel (aria-live)│ ◀── onPick ─ │ geometry.js keycaps, case, plate      │
+│ select() = single source     │ ─ setSelected│ layout.js  65 %-style layout, 11 slots│
+│ of truth                     │ ─ setHover ▶ │ icons.js   SVG → 1024² texture atlas  │
+└──────────────────────────────┘              └──────────────────────────────────────┘
+```
+
+- **Start-up:** if `WebGL2RenderingContext` exists, data saving is off and `IntersectionObserver` is available, the 3D layout is reserved at once (no layout shift later). No WebGL context is created at start-up.
+- **Loading:** when the subjects section is within 800 px of the viewport, a WebGL 2 context is tested and `keyboard3d/index.js` is imported. If anything fails, the stage is removed and the HTML keyboard stays (AC-24).
+- **Synchronisation:** clicking or tapping a 3D key calls the same `activate()` as the HTML button; focusing or hovering an HTML key highlights the 3D key. The description panel is HTML outside the canvas, so it is translated and announced (`aria-live`).
+- **Accessibility:** the canvas is `aria-hidden` and not focusable. Keyboard, screen-reader and test access use the HTML keys, which stay visible as a compact row next to the panel.
+
+### Scene
+
+| Part | Implementation |
+|---|---|
+| Layout | 65 %-style board, 5 rows × 13 u; 11 skill keys in a cluster (rows 1–3), all other caps blank; accent Esc (lavender) and Enter (cyan); darker modifiers |
+| Keycaps | Procedural sculpted caps: tapered skirt, rounded shoulder (0.085 u), dished top (0.036 u), row-dependent height and tilt (Cherry-like profile) |
+| Case and plate | Extruded case with a recessed well and bevelled outer and inner edges; dark switch plate; instanced switch housings |
+| Materials | `MeshStandardMaterial`: matte PBT-like caps (roughness 0.5–0.62), anodised case (metalness 0.55, roughness 0.36); room environment map at low intensity |
+| Lighting | Hemisphere light, key light with PCF shadows (full tier), violet rim light, ACES tone mapping |
+| RGB | Additive gradient underglow between the keys (slow colour drift in the full tier) and a cyan halo under the selected key |
+| Legends | One 1024 × 1024 atlas, one 256 × 256 cell per keycap; per-instance atlas offset and highlight added to the standard shader with `onBeforeCompile` |
+| Draw calls | Instanced meshes per row profile and width: measured 47 per frame at 1280 px (full tier, with shadow pass) and 23 at 375 px (lite) |
+
+### Interaction and motion
+
+| Input | Result |
+|---|---|
+| Mouse hover over a 3D key | Pointer cursor, key lifts 0.035 u, soft glow |
+| Click or tap on a 3D key | Spring keypress (about 4 mm travel, fast press, slightly bouncy release; fixed 1/240 s sub-steps keep it stable on slow frames), HTML key becomes `aria-pressed="true"`, panel updates |
+| Drag (mouse or horizontal touch) | Rotates the camera within limits (yaw ±38°, pitch 24–68°); eases back after 2.6 s; vertical touch scrolling stays native (`touch-action: pan-y`) |
+| Mouse position (full tier) | Small parallax (±3.5° yaw, ±2° pitch) and a slow camera "breathing" of ±1.2° |
+| HTML keys (Tab, arrows, Home, End, letters, Enter, Space) | Unchanged from T4; the 3D key mirrors focus and selection |
+
+| Tier | 3D behaviour |
+|---|---|
+| full (desktop, fine pointer) | Shadow map, pixel ratio ≤ 2, parallax, RGB drift, up to 60 fps while visible |
+| lite (touch or ≤ 768 px) | No shadow map (contact shadow texture instead), pixel ratio ≤ 1.5, ≤ 30 fps, renders only while something moves |
+| static (`prefers-reduced-motion`) | One still frame; selection is drawn instantly; no camera movement or keypress animation |
+
+Rendering stops completely while the stage is outside the viewport (`IntersectionObserver`) or the tab is hidden (`visibilitychange`), and after the scene settles in the lite and static tiers (AC-25). A lost WebGL context switches back to the HTML keyboard.
+
+### Visual redesign
+
+- **Typography:** Geologica (SIL OFL 1.1), self-hosted variable subset (weights 300–800, Latin, Russian and Kazakh letters; 33,260 bytes) for display text; system fonts for body text.
+- **Hero:** full-viewport composition, two-line editorial name, accent rule beside the roles, arched portrait with rim light, halo and an orbit ring.
+- **Sections:** large headings with a hairline rule that draws in; education and courses as editorial lists instead of card grids.
+- **Experience:** the current Soup internship is a larger highlighted card with a live node; ItDevGroup is a smaller, indented, muted card with a dashed node.
+- **Projects:** a full-width feature card (Soup Multi-LoRA) leads the grid, followed by the asymmetric 12-column showcase (7 + 5, then the Training-Run-Monitor full-width feature). Training-Run-Monitor shows a real preview cropped from the student's own repository screenshot; Soup Multi-LoRA shows verified metric stats and a static inline-SVG architecture diagram; Alyp-Satu and ai-word-helper use a typographic composition with outlined numerals.
+- **Background:** layered radial gradients and a faint light band, plus the existing capped particles; no grid lines.
+- **Unchanged:** all nine sections, grading markers, texts from the content inventory, language switching, mobile menu, motion tiers and the no-JS page.
+
+### Files and build
+
+```text
+package.json, package-lock.json, .npmrc     three 0.187.0 (runtime), vite 8.4.1 (build only), exact versions
+vite.config.js                              root src/, relative base ./, output dist/
+src/js/keyboard3d/                          index.js, geometry.js, layout.js, icons.js (lazy chunk)
+src/assets/icons/                           4 logos + 7 original symbols (SVG, bundled into the chunk)
+src/assets/fonts/geologica-var.woff2        display font; licence text in src/public/licenses/
+src/assets/projects/training-run-monitor.webp   project preview (10,588 bytes)
+```
+
+Development: `npm ci`, then `npm run dev`. Production: `npm run build`, then upload the **contents** of `dist/` to InfinityFree `htdocs` (all URLs are relative).
+
+### Measured performance (production build, 2026-12-02)
+
+| Resource (dist) | Uncompressed | gzip |
+|---|---|---|
+| `index.html` | 25,892 B | 5,759 B |
+| CSS | 29,618 B | 7,262 B |
+| Main JavaScript (all modules except 3D) | 36,531 B | 12,843 B |
+| 3D chunk (Three.js + keyboard modules + icons) | 590,343 B | 149,069 B |
+| Font (WOFF2) | 33,260 B | — |
+| Profile photo + project preview (WebP) | 29,826 B + 10,588 B | — |
+| **Everything a full page view loads** | **756,609 B** | about 247 KB |
+
+- **Initial load without the 3D chunk:** 7 requests in total after scrolling, 252,524 bytes transferred from `vite preview` (which compresses); the first screen transfers about 89 KiB (Lighthouse).
+- **Worst case if InfinityFree does not compress:** 756,609 bytes, still below the 1 MB limit (NFR-01, AC-26). Whether InfinityFree compresses is not yet verified.
+- **Lighthouse 13.6.0 (headless Chrome on this machine, no GPU):** Accessibility 100 and Best Practices 100 in every run; CLS 0–0.004. Performance varied between runs: mobile 67, 66, 67, 79; desktop 59, 70. A one-line calibration page scored 100 and 72 in two runs on the same machine (a 1.8 s "unattributable" long task without any script), and the pre-redesign prototype scored 53 (mobile). These scores therefore do **not** verify NFR-01 either way; the check must be repeated in a normal browser with a GPU or on the deployed site.
+
 ## Design decisions and trade-offs
 
 | ID | Decision | Alternatives considered | Why this option | Trade-offs |
 |---|---|---|---|---|
-| **AD-01** | **CSS 3D transforms** (`perspective`, `rotateX`, `translateZ`) for the skill keyboard | (a) WebGL with a library such as Three.js / React Three Fiber and a 3D model; (b) native WebGL written by hand (no library); (c) static image or SVG of a keyboard | Meets "no external runtime dependencies" and NFR-07 (vanilla only), which rules out (a). Compared with (b), it needs far less code (no shaders, buffers or matrix maths). Each key is a real `<button>`, so it is accessible, translatable and testable. Almost no extra download, so the 1 MB / Lighthouse ≥ 90 budget is safe. Works on all target browsers and is easy to turn off for reduced motion. | Less realistic than a real 3D model: no free camera, lighting or physics. The 3D look is limited to a tilted plane with layered shadows. |
+| **AD-01** *(superseded by AD-08 on 2026-12-02; CSS 3D remains only in the HTML fallback keyboard)* | **CSS 3D transforms** (`perspective`, `rotateX`, `translateZ`) for the skill keyboard | (a) WebGL with a library such as Three.js / React Three Fiber and a 3D model; (b) native WebGL written by hand (no library); (c) static image or SVG of a keyboard | Meets "no external runtime dependencies" and NFR-07 (vanilla only), which rules out (a). Compared with (b), it needs far less code (no shaders, buffers or matrix maths). Each key is a real `<button>`, so it is accessible, translatable and testable. Almost no extra download, so the 1 MB / Lighthouse ≥ 90 budget is safe. Works on all target browsers and is easy to turn off for reduced motion. | Less realistic than a real 3D model: no free camera, lighting or physics. The 3D look is limited to a tilted plane with layered shadows. |
 | **AD-02** | **Canvas 2D** particle background written by hand | (a) particles.js / tsParticles library; (b) CSS-only animated dots; (c) native WebGL shader (no library) | No library, unlike (a); much simpler than a native WebGL shader (c); smoother and more flexible than many CSS-animated elements (b); about 3–4 KB of code; full control over count, frame rate and pausing; can be switched off completely. | Must be written and tuned by hand; lines between particles are O(n²), so the count must stay capped (80 / 30). |
 | **AD-03** | **One page with a client-side translation dictionary**; English in the HTML | (a) three separate HTML pages (`/en/`, `/kk/`, `/ru/`); (b) JSON files loaded with `fetch()` | Matches the grading model (three buttons on one page that change `lang`, title and metadata). No network requests when switching (AC-01). English HTML gives a full no-JS fallback (NFR-08). | Search engines mainly see the English version; kk and ru text is in JavaScript and duplicated across the dictionary. Acceptable for a personal portfolio. |
-| **AD-04** | **Native ES modules without a build step** | (a) one large script file; (b) bundler (Vite, webpack); (c) a framework (React, Vue) | Clear responsibilities per file; no tooling or `node_modules` (NFR-07); InfinityFree only needs static files. | Several small requests instead of one; the page cannot be opened via `file://` during development (needs a local static server). |
+| **AD-04** *(superseded by AD-09 on 2026-12-02)* | **Native ES modules without a build step** | (a) one large script file; (b) bundler (Vite, webpack); (c) a framework (React, Vue) | Clear responsibilities per file; no tooling or `node_modules` (NFR-07); InfinityFree only needs static files. | Several small requests instead of one; the page cannot be opened via `file://` during development (needs a local static server). |
 | **AD-05** | **Progressive enhancement** with three motion tiers (full / lite / static) | (a) same effects for all devices; (b) content rendered by JavaScript | All essential content stays in HTML and is visible without JavaScript or animation. Mobile and reduced-motion users get a lighter page. Effects cannot hide essential content. | Every effect needs a tested fallback, so there are more CSS states to check (no-js, lite, static). |
 | **AD-06** | **`localStorage` with a safe wrapper** for the language only | (a) cookie; (b) no persistence; (c) URL parameter `?lang=kk` | No cookie (AC-16); simple; fully disclosed in the privacy statement. The wrapper handles blocked storage. | The choice is per browser and device. Shared links do not carry the language. |
 | **AD-07** | **Keyboard shows confirmed technologies with source-based descriptions, no skill levels** | (a) skill bars or percentages; (b) a long list of tools | Avoids fabricated claims (E8); every key can be traced to a KBTU course or the ItDevGroup role. | Less "impressive" than ratings; descriptions are short and similar for keys from the same course. |
+| **AD-08** | **WebGL keyboard with Three.js** (`three@0.187.0`), procedural geometry, loaded lazily; the HTML keyboard stays the source of truth | (a) keep CSS 3D (AD-01); (b) hand-written native WebGL; (c) Three.js with a ready-made glTF model; (d) React Three Fiber / Spline | Only real WebGL gives lighting, soft shadows, sculpted keycaps and a free camera at the quality the student asked for. Three.js is far less code than (b) and is tree-shaken by Vite. Procedural geometry (no model file) keeps the asset original and small, unlike (c). (d) would need React, which NFR-07 still excludes. | About 590 KB of JavaScript (about 150 KB gzip) for the 3D chunk; GPU and battery cost while visible; keys are pixels, so a second (HTML) keyboard is required for accessibility, translation and tests; software-rendered or old devices may be slow (mitigated by tiers and fallbacks). |
+| **AD-09** | **Vite build** (`vite@8.4.1`, build only) producing plain static files in `dist/` | (a) no build step with a vendored `three.module.min.js` and an import map; (b) webpack or Rollup directly | Exact versions with a lockfile, tree-shaking, hashed file names and one lazily loaded chunk; the output is still static files for InfinityFree. | A build step and `node_modules/` for development; the source can no longer be served directly with `python -m http.server` (bare `three` imports need Vite). |
+| **AD-10** | **Logos only where the licence or trademark terms were verified** (Angular, Android robot, React, Django); original symbols for the other seven keys | (a) all eleven logos from an icon set; (b) text labels on keycaps | Simple Icons is CC0 as a collection, but individual logos keep their owners' terms. PostgreSQL forbids showing its logo next to other logos; Oracle reserves the Java logo; no terms were found for C++, Wireshark, Metasploit and DRF; Sguil has no logo. | Seven keys use original symbols that are less instantly recognisable than official logos; credits and the exact Android attribution are shown in the footer. |
 
-### Why CSS-based 3D instead of a full WebGL framework
+### Why CSS-based 3D instead of a full WebGL framework (T3 reasoning, superseded by AD-08)
 
 WebGL itself is a browser API. **Native WebGL does not need any external dependency**, so it would not break NFR-07 on its own. The dependency problem appears only with a library such as Three.js. The reasons below compare CSS 3D with both options.
 
@@ -400,18 +496,18 @@ The cost is visual realism (no real lighting, camera or physics). For a portfoli
 | FR-03 / US-02 | `setLanguage()` steps 3–4 (lang, title, meta description) | Component |
 | FR-04 / US-03 (AC-05, AC-06, AC-23) | Sticky header, mobile menu ≤ 768 px, `navigation.js`; lite and static motion levels for mobile and motion-sensitive visitors | Wireframes (mobile), sitemap, use case |
 | FR-05 / US-04 | Hero (`intro`) with text left, photo right, GitHub button above the fold | Desktop and mobile wireframes |
-| FR-06 / US-09 (AC-17, AC-18, AC-21, AC-22) | Education cards; `subjects` with skill keyboard **and** visible course list; no-JS list fallback | Wireframes, sitemap, component |
+| FR-06 / US-09 (AC-17, AC-18, AC-21, AC-22, AC-24) | Education list; `subjects` with WebGL skill keyboard (AD-08), synchronised HTML keyboard **and** visible course list; no-WebGL and no-JS fallbacks | Wireframes, sitemap, component |
 | FR-07 / US-05 | Animated vertical timeline, Soup first, ItDevGroup second | Wireframes |
 | FR-08 / US-06 | Interactive project cards with status badges, repository links and the Training-Run-Monitor demo link | Wireframes, sitemap |
 | FR-09 / US-10 | Activities chips, plans text | Wireframes |
-| FR-10 / US-08 | Contact box with GitHub link only; privacy statement section | Wireframes, sitemap |
-| NFR-01 | Performance budget, motion tiers, particles capped at 80 / 30 and paused in hidden tabs | Component |
+| FR-10 / US-08 | Contact box with GitHub and Telegram links; privacy statement section | Wireframes, sitemap |
+| NFR-01 (AC-25, AC-26) | Performance budget, motion tiers, particles capped at 80 / 30; lazy 3D chunk, pixel-ratio and draw-call limits, rendering paused off-screen and in hidden tabs; measured bundle sizes | Component |
 | NFR-02 | Accessibility strategy, contrast table, keyboard interaction, static tier for `prefers-reduced-motion`, `motion-ok` gating so effects never hide content | Use case (motion-sensitive user) |
 | NFR-03 | Mobile-first layout, clipped 3D deck, `overflow-wrap` | Mobile wireframe |
 | NFR-04 | Only relative and HTTPS URLs; external links checked before release | Component (hosting, external links) |
 | NFR-05 | HTML skeleton (charset, viewport, title, description) | — |
 | NFR-06 | No third-party requests, one storage key, Easter egg stores nothing | Component |
-| NFR-07 | Vanilla ES modules, one dictionary with identical keys | Component |
+| NFR-07 | Vanilla ES modules, no UI framework; Three.js (runtime) and Vite (build) pinned with a lockfile (AD-08, AD-09); one dictionary with identical keys | Component |
 | NFR-08 | English HTML, `no-js` styles, error isolation in `main.js` | Component |
 
 ## Requirements compatibility review
@@ -438,4 +534,6 @@ The interactive design fits the existing baseline. No requirement ID, grading ma
 | D4 | Too much visual effect makes the site look like a copy of the inspiration project. | Original layout and key design; no 3D models or code from it; inspiration recorded only in this document. |
 | D5 | Keyboard descriptions look like skill claims. | Source-based wording only, no levels; descriptions are in the content inventory (P6) and checked against it. |
 | D6 | The InfinityFree JavaScript check (E14) interferes with the no-JS fallback or adds a cookie. | Pending check after the first deployment; requirements stay unchanged until then. |
+| D7 | The WebGL keyboard is slow or unsupported on some devices (software rendering, old GPUs, lost context). | Lazy loading, tiers, pixel-ratio cap, pausing, stable spring integration, and a complete HTML keyboard fallback (AC-24); Lighthouse must be repeated on real hardware (see "Measured performance"). |
+| D8 | Technology logos raise trademark or licence questions. | Logos only where terms were verified, required attribution in the footer, original symbols for the rest (AD-10, LICENSES.md). |
 | D7 | The PlantUML diagrams have not been rendered yet. | Rendering will be verified separately with a PlantUML renderer (UTF-8); any syntax problems will be fixed then. |

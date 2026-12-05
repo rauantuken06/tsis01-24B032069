@@ -2,19 +2,20 @@
 
 ## 01 Requirements
 
-- **Status:** Prepared for supervisor review (draft baseline v0.2; updated after the T3 design review).
+- **Status:** Prepared for supervisor review (draft baseline v0.3; updated after the T3 design review and the WebGL redesign).
 - **Approval:** Pending. The supervisor has not reviewed or approved it yet.
 - **Date prepared:** 2026-12-01
 - **Artefacts:** [01_requirements.md](01_requirements.md), [requirements.csv](requirements.csv), [AI exchange 01](../ai/exchange-01.md)
-- **Contents:** 10 functional requirements, 8 non-functional requirements, 10 user stories, 23 acceptance criteria (Given / When / Then), 2 iterations.
+- **Contents:** 10 functional requirements, 8 non-functional requirements, 10 user stories, 26 acceptance criteria (Given / When / Then), 3 iterations.
 - **Design-driven changes (T3, 2026-12-01, accepted by the student):** FR-06 (skill keyboard), FR-08 (demo link), NFR-01 (particle budget), NFR-02 (reduced motion), US-03 reworded (mobile or motion-sensitive visitor), new AC-21, AC-22, AC-23, English confirmed as the default language. Recorded in the Change log of `01_requirements.md` and in iteration 2 of the backlog.
+- **Redesign changes (2026-12-02, approved by the student):** FR-06 (3D WebGL keyboard with an HTML keyboard always present), NFR-01 (1 MB includes the lazy 3D scene; render limits), NFR-02 (reduced-motion still frame), NFR-06 (locally bundled code, fonts and icons allowed; 0 third-party requests unchanged), NFR-07 (Three.js and Vite allowed, exact versions and lockfile), AC-21 extended, new AC-24 (US-09), AC-25 and AC-26 (US-03), new risk R9, backlog iteration 3. All earlier IDs kept. This is not supervisor approval.
 - **Questions for the supervisor:** see "Assumptions and open questions" in `01_requirements.md` (subjects list, ItDevGroup dates, public repositories, default language, profile photo, second contact method).
 - **Supervisor feedback:** _(to be added after review)_
 - **Decision / next step:** _(to be added after review)_
 
 ## 02 Design
 
-- **Status:** Prepared for supervisor review (design draft v0.2).
+- **Status:** Prepared for supervisor review (design draft v0.3: WebGL redesign added; AD-01 and AD-04 superseded by AD-08 and AD-09; AD-10 logo policy; component diagram updated).
 - **Approval:** Pending. The supervisor has not reviewed or approved it yet.
 - **Date prepared:** 2026-12-01
 - **Artefacts:** [03_design.md](03_design.md); PlantUML sources in [diagrams/](diagrams/): `use-case.puml`, `component.puml`, `sitemap.puml`, `wireframe-desktop.puml`, `wireframe-mobile.puml`.
@@ -27,6 +28,17 @@
 - **Decision / next step:** _(to be added after review)_
 
 ## 03 Prototype
+
+- **Status:** Prepared for supervisor review (first usable version T4, 2026-12-01; WebGL visual redesign 2026-12-02). Not deployed.
+- **Approval:** Pending. The supervisor has not reviewed or approved it yet.
+- **Artefacts:** `src/`, `package.json`, `package-lock.json`, `vite.config.js`; evidence in `docs/evidence/` (`initial-prompt.md`, `first-output.zip`, `pre-redesign-src.zip`, `redesign-before/`, `redesign-after/`); AI records [exchange 04](../ai/exchange-04.md) and [exchange 05](../ai/exchange-05.md).
+- **Checks run locally (2026-12-02, production build, headless Chrome 158):** automated browser checks for AC-01 to AC-08, AC-13 to AC-16, AC-21 to AC-26 and NFR-03 at 375 px and 1280 px in en, kk and ru; details and limits in `ai/exchange-05.md`. Not yet recorded in `docs/tests.csv`.
+- **Open points:** Lighthouse Performance ≥ 90 not verified (results on this machine vary too much, see `03_design.md`); W3C validation, native-speaker review, InfinityFree checks (E14, compression, MIME types) and the Django logo hyperlink condition are pending.
+- **Supervisor feedback:** _(to be added after review)_
+- **Decision / next step:** _(to be added after review)_
+- **Factual correction (2026-12-06, requested by the student):** the ItDevGroup employment duration was corrected from "about six months" to "about three months". Job title, company, city and the "2026" year are unchanged; exact start/end months are still unconfirmed (Q2 in `01_requirements.md` stays open). Updated in `01_requirements.md`, `requirements.csv`, `02_content_privacy.md`, `diagrams/wireframe-desktop.puml` and `src/js/translations.js` (kk, ru, en); `src/index.html` already showed the correct value. Historical AI exchanges (`ai/exchange-01.md`, `ai/exchange-02.md`) and `docs/evidence/` were left unchanged as a record of what was said at the time.
+- **New project added (2026-12-06, requested by the student):** Soup Multi-LoRA (repository `rauantuken06/soup-multi-lora`, tag `submission-v1`) is now the first of four project cards (FR-08, AC-11). Every fact shown — the 1.3268 open-seed harness score, 692 passing automated tests, 2× NVIDIA Tesla T4 GPUs and "all gates passed across all four scenarios" — was read directly from the public repository's README and `docs/progress.md` before publication, not taken as given from the request: the student's supplied "1.3268x baseline" and "695 CPU tests" figures did not match the source and were corrected to the repository's own wording and number (692, tied to the submitted commit). The card's note text and `02_content_privacy.md` both state that the hidden-seed competition ranking is separate and not yet known. Alyp-Satu, ai-word-helper and Training-Run-Monitor are unchanged; no existing FR/AC/US ID changed meaning. Page weight stays well under the 1 MB budget (NFR-01).
+- **Second contact method added (2026-12-06, requested by the student, explicit publication approval given):** a Telegram contact button (`https://t.me/lololovich`) was added next to the existing GitHub button in the contact section, using an original inline SVG icon (no new dependency, no widget or script). This directly contradicted the existing baseline, which stated GitHub was the *only* contact method (FR-10, AC-15, Q6). The conflict was raised with the student before changing anything; the student chose to update the baseline rather than keep the old wording. FR-10 and AC-15 in `01_requirements.md` and `requirements.csv` were revised accordingly (no ID renumbered), with a new Change log row; A2 and Q6 were updated; risk E15 in `02_content_privacy.md` is now marked resolved. `translations.js` (en, kk, ru), `index.html`, `README.md`, `AGENTS.md`'s own AC-15 summary line, and the diagrams (`component.puml`, `sitemap.puml`, `use-case.puml`, both wireframe `.puml` files) were updated to match. No phone number or other private detail is shown; historical AI exchanges and evidence were left unchanged.
 
 ## 04 Quality
 
