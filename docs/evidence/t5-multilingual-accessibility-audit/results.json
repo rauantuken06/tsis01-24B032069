@@ -1,0 +1,122 @@
+[
+  {
+    "id": "AC-01 (en initial)",
+    "pass": true,
+    "detail": "0 empty data-i18n elements on load: true"
+  },
+  {
+    "id": "AC-01/03/04 (ru)",
+    "pass": true,
+    "detail": "lang=ru title=\"Rauan Tuken — портфолио разработчика\" emptyKeys=0 pressed=[[\"en\",\"false\"],[\"kk\",\"false\"],[\"ru\",\"true\"]]"
+  },
+  {
+    "id": "AC-01/03/04 (kk)",
+    "pass": true,
+    "detail": "lang=kk title=\"Rauan Tuken — әзірлеуші портфолиосы\" emptyKeys=0 pressed=[[\"en\",\"false\"],[\"kk\",\"true\"],[\"ru\",\"false\"]]"
+  },
+  {
+    "id": "AC-01/03/04 (en)",
+    "pass": true,
+    "detail": "lang=en title=\"Rauan Tuken — Developer Portfolio\" emptyKeys=0 pressed=[[\"en\",\"true\"],[\"kk\",\"false\"],[\"ru\",\"false\"]]"
+  },
+  {
+    "id": "AC-02 (reload persists kk)",
+    "pass": true,
+    "detail": "{\"lang\":\"kk\",\"pressed\":[[\"en\",\"false\"],[\"kk\",\"true\"],[\"ru\",\"false\"]]}"
+  },
+  {
+    "id": "AC-05 (375px, en)",
+    "pass": true,
+    "detail": "scrollWidth=375"
+  },
+  {
+    "id": "AC-05 (375px, kk)",
+    "pass": true,
+    "detail": "scrollWidth=375"
+  },
+  {
+    "id": "AC-05 (375px, ru)",
+    "pass": true,
+    "detail": "scrollWidth=375"
+  },
+  {
+    "id": "AC-06 (menu open/close)",
+    "pass": true,
+    "detail": "open=true afterLinkClick=false"
+  },
+  {
+    "id": "AC-07 (intro visible, 1280x800)",
+    "pass": true,
+    "detail": "{\"name\":true,\"role\":true,\"link\":true}"
+  },
+  {
+    "id": "AC-08 (GitHub link attrs)",
+    "pass": true,
+    "detail": "{\"href\":\"https://github.com/rauantuken06\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"}"
+  },
+  {
+    "id": "AC-13 (9 unique data-section)",
+    "pass": true,
+    "detail": "{\"intro\":1,\"education\":1,\"subjects\":1,\"experience\":1,\"activities\":1,\"projects\":1,\"plans\":1,\"contact\":1,\"privacy\":1}"
+  },
+  {
+    "id": "AC-14 (heading + non-empty body)",
+    "pass": true,
+    "detail": "[{\"s\":\"intro\",\"heading\":true,\"body\":true},{\"s\":\"education\",\"heading\":true,\"body\":true},{\"s\":\"subjects\",\"heading\":true,\"body\":true},{\"s\":\"experience\",\"heading\":true,\"body\":true},{\"s\":\"activities\",\"heading\":true,\"body\":true},{\"s\":\"projects\",\"heading\":true,\"body\":true},{\"s\":\"plans\",\"heading\":true,\"body\":true},{\"s\":\"contact\",\"heading\":true,\"body\":true},{\"s\":\"privacy\",\"heading\":true,\"body\":true}]"
+  },
+  {
+    "id": "AC-15 (no email/phone/ID; GitHub+Telegram only)",
+    "pass": true,
+    "detail": "email=false id=false contactLinks=[\"https://github.com/rauantuken06\",\"https://t.me/lololovich\"] (phone regex noisy, manual-checked separately: true)"
+  },
+  {
+    "id": "AC-16 (0 cookies, 0 third-party requests)",
+    "pass": true,
+    "detail": "cookies=0 thirdParty=[]"
+  },
+  {
+    "id": "AC-16 (localStorage only language key)",
+    "pass": true,
+    "detail": "[\"portfolio.lang\"]"
+  },
+  {
+    "id": "AC-21 (keyboard: arrow moves focus, Enter selects)",
+    "pass": true,
+    "detail": "afterArrow=java {\"pressed\":\"true\",\"panelTitle\":\"Java\",\"panelDesc\":\"Использовался в курсе «Объектно-ориентированное программирование» в КБТУ.\"}"
+  },
+  {
+    "id": "AC-23 (reduced motion, static tier, all visible)",
+    "pass": true,
+    "detail": "class=js motion-static allVisible=true"
+  },
+  {
+    "id": "AC-26 (375px total weight) [INVALID - see note]",
+    "pass": false,
+    "detail": "bytes=11826 foreignHosts= -- INVALID: Chrome HTTP cache from earlier pages in the same browser instance served most assets from cache (near-zero encodedDataLength), not a real page-weight measurement. Superseded by the corrected entry below."
+  },
+  {
+    "id": "AC-26 (1280px total weight) [INVALID - see note]",
+    "pass": false,
+    "detail": "bytes=1097 foreignHosts= -- INVALID, same cache artifact as above. Superseded by the corrected entry below."
+  },
+  {
+    "id": "AC-26 (375px total weight, cache disabled, corrected)",
+    "pass": true,
+    "detail": "bytes=257178 (251.2 KB) foreignHosts=[] -- within 1 MB budget; measured with Network.setCacheDisabled(true) and a fresh browser instance after scrolling to the subjects section (triggers the lazy 3D chunk) and to the end of the page"
+  },
+  {
+    "id": "AC-26 (1280px total weight, cache disabled, corrected)",
+    "pass": true,
+    "detail": "bytes=256360 (250.4 KB) foreignHosts=[] -- within 1 MB budget; same method as above"
+  },
+  {
+    "id": "AC-24 (WebGL unavailable -> HTML keyboard fallback)",
+    "pass": true,
+    "detail": "{\"kb3dRemoved\":true,\"keyCount\":11,\"hasEmptyCanvasArea\":false}"
+  },
+  {
+    "id": "AC-22 (no-JS: 11 key descriptions + 8 courses visible)",
+    "pass": true,
+    "detail": "{\"htmlClass\":\"no-js\",\"keyDescCount\":11,\"courseCount\":8,\"sectionsCount\":9}"
+  }
+]

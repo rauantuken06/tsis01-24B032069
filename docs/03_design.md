@@ -112,7 +112,7 @@ Grading markers are fixed and must not be renamed: `data-testid="lang-kk"`, `dat
 
 - **Sticky header** with the brand ("Rauan Tuken"), 9 anchor links and the language selector.
 - **Desktop (≥ 769 px):** all 9 links are visible in one row.
-- **Mobile (≤ 768 px, FR-04):** links are behind a menu button (`aria-expanded`, `aria-controls`). The menu opens as a full-width panel below the header. It closes when a link is selected, when `Escape` is pressed or when the button is pressed again. Focus returns to the menu button.
+- **Below 1200 px (FR-04):** links are behind a menu button (`aria-expanded`, `aria-controls`). The menu opens as a full-width panel below the header. It closes when a link is selected, when `Escape` is pressed or when the button is pressed again. Focus returns to the menu button. (1200 px, not 768 px, is the actual threshold in `styles.css`/`navigation.js`: it is the width needed to fit all nine nav links on one row in Kazakh, Russian and English without wrapping. Corrected 2026-12-06 after a T5 audit found the design text out of date; see the Change log.)
 - **Language selector** stays visible on all widths (it is not inside the menu), so the grader and visitors can always reach `lang-kk`, `lang-ru` and `lang-en`.
 - **Skip link** "Skip to main content" is the first focusable element.
 - **Scrolling:** sections use `scroll-margin-top` equal to the header height. Smooth scrolling is enabled only with `prefers-reduced-motion: no-preference`.
@@ -300,13 +300,15 @@ Nothing else is stored: no cookies, no session storage, no IndexedDB, no Easter 
 
 ## Responsive design
 
-Mobile-first CSS with two breakpoints:
+Mobile-first CSS. The navigation and motion tiers use different breakpoints (corrected 2026-12-06 to match the implementation; see the Change log):
 
 | Width | Layout |
 |---|---|
 | < 769 px (mobile, tested at 375 px) | Compact header (brand + menu button), language buttons in a row below; one column; hero photo above the text at 240 × 300 px; flat keyboard grid with 3 columns; vertical timeline on the left; project cards stacked; lite or static motion tier |
-| 769–1023 px (tablet) | Full navigation may wrap into two rows; two-column hero; keyboard flat with 4 columns; project cards in 2 columns |
-| ≥ 1024 px (desktop, checked at 1280 × 800) | One-row navigation; two-column hero (text left, photo right, 300 × 375 px); tilted 3D keyboard with the description panel on the right; project cards in 3 columns |
+| 769–1199 px (tablet) | Compact one-row header (brand, languages, menu button); the nine nav links stay behind the menu button at this width too, so the longer kk/ru labels never wrap; two-column hero; keyboard flat with 4 columns; project cards in 2 columns |
+| ≥ 1200 px (desktop, checked at 1280 × 800) | One-row navigation with all nine links; two-column hero (text left, photo right, 300 × 375 px); tilted 3D keyboard with the description panel on the right; project cards in 3 columns |
+
+Without JavaScript (`html.no-js`), the nav links are never hidden behind a button at any width: at 769–1199 px they take their own row below the header instead.
 
 **Photo:** the file is 600 × 1065 px. It is shown in a 4 : 5 frame with `object-fit: cover; object-position: top`, with `width` and `height` attributes to prevent layout shift. 600 px wide is about 2× the largest display width (300 px), so no larger file is needed.
 
@@ -494,7 +496,7 @@ The cost is visual realism (no real lighting, camera or physics). For a portfoli
 | FR-01 / US-07 | 9 `<section data-section>` elements, fixed order, `id` = section name | Sitemap, wireframes, component |
 | FR-02 / US-01 | Language selector with `data-testid`, `i18n.js`, `translations.js`, `storage.js` | Use case, component, wireframes |
 | FR-03 / US-02 | `setLanguage()` steps 3–4 (lang, title, meta description) | Component |
-| FR-04 / US-03 (AC-05, AC-06, AC-23) | Sticky header, mobile menu ≤ 768 px, `navigation.js`; lite and static motion levels for mobile and motion-sensitive visitors | Wireframes (mobile), sitemap, use case |
+| FR-04 / US-03 (AC-05, AC-06, AC-23) | Sticky header, mobile menu below 1200 px, `navigation.js`; lite and static motion levels for mobile and motion-sensitive visitors | Wireframes (mobile), sitemap, use case |
 | FR-05 / US-04 | Hero (`intro`) with text left, photo right, GitHub button above the fold | Desktop and mobile wireframes |
 | FR-06 / US-09 (AC-17, AC-18, AC-21, AC-22, AC-24) | Education list; `subjects` with WebGL skill keyboard (AD-08), synchronised HTML keyboard **and** visible course list; no-WebGL and no-JS fallbacks | Wireframes, sitemap, component |
 | FR-07 / US-05 | Animated vertical timeline, Soup first, ItDevGroup second | Wireframes |
