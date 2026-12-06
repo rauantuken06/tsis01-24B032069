@@ -1,11 +1,11 @@
 {
   "student_id": "24B032069",
   "full_name": "Rauan Tuken",
-  "group": "Thursday 14:00–17:00",
+  "group": "Thu, 14 - 17",
   "site_url": "https://rauan-tuken.freedev.app/",
   "repo_url": "https://github.com/rauantuken06/tsis01-24B032069",
   "release_tag": "v1.0",
-  "vibe_platform": "Claude Code (local CLI / VS Code extension)",
+  "vibe_platform": "Claude",
   "vibe_project_url": "",
   "languages": [
     "kk",
