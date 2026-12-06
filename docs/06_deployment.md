@@ -103,6 +103,16 @@ This method is now saved as **`scripts/make-deploy-zip.ps1`** (committed to the 
 - **Size:** 305,803 bytes (compressed). **SHA-256:** `fa904c7b2f2d2bd1b4f0b2635d6493a4fb68abcf0b8928178e1721782d6ce715`.
 - **Regenerating it:** run `npm run build`, then `powershell -File scripts/make-deploy-zip.ps1`.
 
+### Re-verification (2026-12-06, submission readiness audit)
+
+The archive currently on disk hashes to a **different** whole-file SHA-256 (`baa1c7d8578d2dc39ad9dbd28f0fcfcd2b44b64910d202945f178e41d07ffa4f`) than the one recorded above, at the **same** size (305,803 bytes) and the same 11-file/2-directory-entry content. This is recorded here as a new, separate measurement — the original hash above is kept unchanged as the historical record of the post-fix verification, not overwritten.
+
+To tell a ZIP-metadata difference (e.g. a re-run of `scripts/make-deploy-zip.ps1` stamping a new build timestamp into each entry) apart from an actual content change, the archive was extracted read-only to a scratch folder and compared directly against the tracked `src/` directory:
+- `diff -rq` between the extracted archive and `src/`: **no differences reported.**
+- Per-file SHA-256 of all 11 extracted files against their `src/` counterparts: **11/11 match exactly**, 0 mismatches.
+
+**Conclusion:** the archive's website *content* is still byte-for-byte identical to `src/`; only the ZIP container's own metadata (most likely each entry's embedded build timestamp, which the script sets to the current time on every run) changed since the hash above was recorded. The archive does not need to be rebuilt before upload on this basis. If it is rebuilt again before the final upload, re-run this same per-file comparison rather than trusting the whole-file hash alone, since that hash is not reproducible across separate runs of the script even with unchanged content.
+
 ## Hosting platforms (all must use HTTPS)
 
 - **InfinityFree** (free static hosting). **Live, over HTTPS**, confirmed with a valid certificate (see below).

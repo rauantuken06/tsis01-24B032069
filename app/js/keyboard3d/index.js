@@ -268,8 +268,57 @@ export async function createKeyboard3D(container, { skills, getTier, onPick, onF
   const current = { yaw: BASE_VIEW.yaw, pitch: BASE_VIEW.pitch, tx: 0, tz: 0, fit: 15 };
   const goal = { tx: 0, tz: 0, fit: 15 };
 
-  function frameFor(width) {
-    // Wide screens show the whole board; narrow screens zoom into the skill cluster.
+  // MU-01 usability fix. Same breakpoint as .kb3d__stage in styles.css.
+  const MOBILE_BREAKPOINT = 769;
+  const MOBILE_TARGET = { x: 0.2, z: 0.35 }; // same board-centred target as the wide ("whole board") view
+  const MOBILE_Y_MIN = 0;
+  const MOBILE_Y_MAX = 1.15; // case + tallest keycap + hover lift, with headroom
+  const MOBILE_MARGIN = 1.06; // small breathing room so keycap edges never touch the canvas edge
+
+  // Finds the camera distance that keeps every corner of the full keyboard's
+  // bounding box inside the frustum at the resting view angle, for the
+  // container's actual aspect ratio. The previous mobile framing only solved
+  // for the board's on-screen *width*, never its height, which is what let
+  // the keyboard clip at the top/bottom on the narrower, more square-ish
+  // mobile stage (reported as MU-01).
+  function mobileFitDistance(aspect) {
+    const halfFovV = (camera.fov * DEG) / 2;
+    const tanV = Math.tan(halfFovV);
+    const tanH = tanV * aspect;
+    const forward = new Vector3(
+      -Math.sin(BASE_VIEW.yaw) * Math.cos(BASE_VIEW.pitch),
+      -Math.sin(BASE_VIEW.pitch),
+      -Math.cos(BASE_VIEW.yaw) * Math.cos(BASE_VIEW.pitch),
+    );
+    const right = new Vector3().crossVectors(forward, new Vector3(0, 1, 0)).normalize();
+    const up = new Vector3().crossVectors(right, forward).normalize();
+    const halfW = (innerW + 1.05) / 2;
+    const halfD = (innerD + 1.05) / 2;
+    let dist = 0;
+    [-1, 1].forEach((sx) => [MOBILE_Y_MIN, MOBILE_Y_MAX].forEach((y) => [-1, 1].forEach((sz) => {
+      const p = new Vector3(sx * halfW - MOBILE_TARGET.x, y - 0.35, sz * halfD - MOBILE_TARGET.z);
+      const localX = p.dot(right);
+      const localY = p.dot(up);
+      const localZ = p.dot(forward);
+      dist = Math.max(dist, Math.abs(localX) / tanH - localZ, Math.abs(localY) / tanV - localZ);
+    })));
+    return dist * MOBILE_MARGIN;
+  }
+
+  function frameFor(width, aspect) {
+    if (width < MOBILE_BREAKPOINT) {
+      // Show the entire keyboard, never just the skill cluster, so nothing
+      // is cropped on first view; placeCamera()'s own distance formula is
+      // unchanged, so this only feeds it a `fit` that keeps both the width
+      // and the height of the full board inside the frame.
+      goal.tx = MOBILE_TARGET.x;
+      goal.tz = MOBILE_TARGET.z;
+      const dist = mobileFitDistance(aspect);
+      const halfFovV = (camera.fov * DEG) / 2;
+      goal.fit = Math.max(7.2, ((dist - 1.5) / 1.02) * 2 * Math.tan(halfFovV) * aspect);
+      return;
+    }
+    // Wide screens show the whole board; unchanged from before.
     const t = Math.max(0, Math.min(1, (width - 360) / (900 - 360)));
     goal.fit = 7.2 + (17.2 - 7.2) * t;
     goal.tx = cluster.x * (1 - t) + 0.2 * t;
@@ -430,7 +479,7 @@ export async function createKeyboard3D(container, { skills, getTier, onPick, onF
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    frameFor(width);
+    frameFor(width, camera.aspect);
     if (tier === 'static' || !lastFrame) Object.assign(current, { tx: goal.tx, tz: goal.tz, fit: goal.fit });
     invalidate();
   }
@@ -441,12 +490,38 @@ export async function createKeyboard3D(container, { skills, getTier, onPick, onF
   const pointer = new Vector2();
   const drag = { active: false, moved: false, x: 0, y: 0, startX: 0, startY: 0, id: -1, time: 0 };
 
-  function pick(clientX, clientY) {
+  const TOUCH_PICK_RADIUS = 26; // px; generous fingertip tolerance — mouse picking is unaffected
+
+  // Shared by the diagnostics API and the touch fallback below.
+  function projectSkillPoint(index) {
+    const s = skillState[index];
+    if (!s || !s.mesh) return null;
+    const p = new Vector3(s.x, CAP_BASE + ROW_PROFILE[1].height, s.z).applyMatrix4(board.matrixWorld).project(camera);
+    const rect = canvas.getBoundingClientRect();
+    return { x: rect.left + ((p.x + 1) / 2) * rect.width, y: rect.top + ((1 - p.y) / 2) * rect.height };
+  }
+
+  function pick(clientX, clientY, { touch = false } = {}) {
     const rect = canvas.getBoundingClientRect();
     pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
     raycaster.setFromCamera(pointer, camera);
     const hit = raycaster.intersectObjects(skillMeshes, false)[0];
-    return hit ? hit.object.userData.skillIndices[hit.instanceId] : -1;
+    if (hit) return hit.object.userData.skillIndices[hit.instanceId];
+    if (!touch) return -1;
+    // MU-01 usability fix: a fingertip is wider than a mouse pointer and the
+    // keycaps are small on a phone screen, so an exact raycast miss near a
+    // key should still select it. Picks the nearest skill key's on-screen
+    // centre within a comfortable tap radius; desktop mouse picking (above)
+    // is unchanged.
+    let best = -1;
+    let bestDist = TOUCH_PICK_RADIUS;
+    skillState.forEach((s, i) => {
+      const p = projectSkillPoint(i);
+      if (!p) return;
+      const d = Math.hypot(p.x - clientX, p.y - clientY);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
   }
 
   function setHoverIndex(index) {
@@ -490,7 +565,7 @@ export async function createKeyboard3D(container, { skills, getTier, onPick, onF
     if (!drag.active || event.pointerId !== drag.id) return;
     drag.active = false;
     if (!drag.moved) {
-      const index = pick(event.clientX, event.clientY);
+      const index = pick(event.clientX, event.clientY, { touch: event.pointerType === 'touch' });
       if (index >= 0) onPick(skills[index].id);
     }
     lastInteraction = performance.now();
@@ -531,11 +606,8 @@ export async function createKeyboard3D(container, { skills, getTier, onPick, onF
     stats,
     pickAt: (x, y) => { const i = pick(x, y); return i >= 0 ? skills[i].id : null; },
     project(id) {
-      const s = skillState[skills.findIndex((k) => k.id === id)];
-      if (!s || !s.mesh) return null;
-      const p = new Vector3(s.x, CAP_BASE + ROW_PROFILE[1].height, s.z).applyMatrix4(board.matrixWorld).project(camera);
-      const rect = canvas.getBoundingClientRect();
-      return { x: rect.left + ((p.x + 1) / 2) * rect.width, y: rect.top + ((1 - p.y) / 2) * rect.height };
+      const index = skills.findIndex((k) => k.id === id);
+      return index >= 0 ? projectSkillPoint(index) : null;
     },
   };
 

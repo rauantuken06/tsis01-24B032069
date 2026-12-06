@@ -277,8 +277,8 @@ The full privacy statement text is in [Privacy statement](#privacy-statement-kk-
 | GitHub profile URL | Public | Website | One of the two contact methods. |
 | Telegram profile URL (`https://t.me/lololovich`) | Public | Website (contact section) | Added 2026-12-06 with the student's explicit approval to publish it; the other of the two contact methods. No widget, bot token or chat data is embedded — it is a plain external link, like the GitHub one. |
 | Profile photo (`app/assets/profile-photo-480.webp`, `profile-photo-720.webp`) | Public | Website (intro) | Student owns the copyright and permits public use. Files checked: no EXIF, GPS or other metadata. |
-| Student ID | Private — submission metadata only | `submission.json` / LMS only, never on the website | Personal identifier. |
-| Lecture time and group | Private — submission metadata only | Submission only, never on the website | Allows a person to be located in time and place. |
+| Student ID | Private — submission metadata only | `submission.json` / LMS only, never on the website | Personal identifier. Student explicitly approved its inclusion in `submission.json` on 2026-12-06 (see Permissions and E2 below); still never published on the website itself. |
+| Lecture time and group | Private — submission metadata only | Submission only, never on the website | Allows a person to be located in time and place. Student explicitly approved its inclusion in `submission.json` on 2026-12-06 (see Permissions and E2 below); still never published on the website itself. |
 | Personal email address | Private | Nowhere public | Spam and phishing risk. |
 | Phone number | Private | Nowhere public | Spam and safety risk. |
 | Home address and city of residence | Private | Nowhere public | Safety risk. |
@@ -303,6 +303,7 @@ The full privacy statement text is in [Privacy statement](#privacy-statement-kk-
 | Use screenshots of the student's own public projects as previews | Yes, after ownership and content are checked | Student | 2026-12-02 | Redesign approval prompt; the Training-Run-Monitor screenshot is from the student's own repository (`rauantuken06`) and shows synthetic data only |
 | Show technology logos on keycaps | Only where the licence or trademark terms were verified (Angular, Android robot, React, Django); original symbols for the other seven keys | Student | 2026-12-02 | Redesign approval prompt; checks recorded in LICENSES.md |
 | Employer consent to be named | Not requested | — | — | Only company name, role and city are shown; no internal information. Open issue: check internship rules at Soup. |
+| Include Student ID and lecture group in `submission.json` (academic submission metadata only, not the website) | Yes | Student | 2026-12-06 | Explicit student request to the AI assistant: "I explicitly approve including my Student ID and lecture group in the required submission metadata." This is the student's own consent, not a supervisor confirmation of whether the course requires the field — see E2 below. |
 
 ## Risk assessment: oversharing, copyright, false claims, bias, account security
 
@@ -311,7 +312,7 @@ Likelihood and impact: L = low, M = medium, H = high.
 | # | Area | Risk | L | I | Mitigation |
 |---|---|---|---|---|---|
 | E1 | Oversharing | Student ID, lecture time, email or phone appears on the site or in the public repository. | M | H | Use the Public / private / omitted table as the only source. Before each commit, search the repository for email, phone and ID patterns (AC-15). Keep submission metadata out of website files. |
-| E2 | Oversharing | The repository name or `submission.json` contains the student ID and becomes public on GitHub. | M | M | Check the repository name and `submission.json` before the repository is made public. Ask the supervisor whether the course requires the ID in the repository name (see Unresolved issues). |
+| E2 | Oversharing | The repository name or `submission.json` contains the student ID and becomes public on GitHub. | M | M | Check the repository name and `submission.json` before the repository is made public. **Partially resolved 2026-12-06:** the student explicitly approved including the Student ID and lecture group in `submission.json` (submission metadata only, never on the website) — see Permissions. The repository *name* (`tsis01-24B032069`) already contains the ID; this was not newly introduced by this decision. Whether the course specifically requires the ID in `submission.json` was never separately confirmed by the supervisor — only the student's own consent to its presence is recorded here, not a supervisor requirement. |
 | E3 | Oversharing | The profile photo contains EXIF metadata (GPS location, device, date). | M | H | Remove all metadata when the photo is exported for the web; check the final file with an EXIF viewer. |
 | E4 | Oversharing | Public commits in the student's repositories expose a personal email address. | M | M | Use the GitHub "noreply" commit email and turn on "Block command line pushes that expose my email". |
 | E5 | Oversharing | Employer details that may be confidential are published. | L | M | Show only company name, role, city and period. No duties, clients or internal projects. |
@@ -372,21 +373,22 @@ If the host adds a cookie or script (risk E14), this statement must be updated b
 | 3D keyboard hint, footer credits, preview `alt`, revised privacy sentence | Added for the WebGL redesign; no new personal facts | Redesign approved by the student 2026-12-02; kk and ru are drafts; the Android line is the exact wording required by Google |
 | Training-Run-Monitor preview image | Crop of the student's own QA screenshot (synthetic data, no EXIF); 10,588 bytes. Checked 2026-12-02 | Viewed before use; source file and commit author `rauantuken06` checked through the GitHub API |
 | Default language | English, confirmed by student | T3 follow-up, 2026-12-01 |
-| Kazakh translations | Draft, not reviewed | Native-speaker review needed |
-| Russian translations | Draft, not reviewed | Native-speaker review needed |
+| Kazakh translations | Draft. Personally reviewed by the student on 2026-12-06 (their own statement; not an independent native-speaker review) | Independent native-speaker review still needed |
+| Russian translations | Draft. Personally reviewed by the student on 2026-12-06 (their own statement; not an independent native-speaker review) | Independent native-speaker review still needed |
 | Profile photo | Replaced 2026-12-05 with a new photo (a full-length shot on a city street at night) delivered as two responsive WebP files: `app/assets/profile-photo-480.webp` (480 × 600 px, 30,486 bytes) and `profile-photo-720.webp` (720 × 900 px, 48,352 bytes). `srcset`/`sizes` makes the browser load only the one matching the viewport and pixel density. Both files checked: no EXIF, XMP or ICC data. The original source image was never committed. The earlier single-size `profile-photo.webp` (head-and-shoulders portrait, plain background) is removed and no longer referenced | Alt text matches the new photo (city street at night) |
 | Privacy statement | Draft | Re-check after first deployment (E14) |
 | Website implementation and tests | First version implemented in T4 (2026-12-01); WebGL redesign implemented 2026-12-02. Smoke and browser checks only; the full test log is pending | `docs/evidence/`, `ai/exchange-04.md`, `ai/exchange-05.md` |
+| All English, Kazakh and Russian website content, and the reflection (`docs/07_reflection.md`) | Personally reviewed by the student on 2026-12-06 (the student's own statement to the AI assistant, recorded here as given, not independently verified) | Student's direct instruction, 2026-12-06 |
 
 Links must be checked again before release, because repository visibility and external sites can change.
 
 ## Unresolved issues
 
 1. **Alyp-Satu description mismatch.** The GitHub repository description lists other features and a technology stack that are not in the student's confirmed description. The website uses only the confirmed text. The student should make the repository description consistent.
-2. **Translation review.** Kazakh and Russian texts need review by a native speaker. In particular, the Kazakh school name is a draft.
+2. **Translation review.** Kazakh and Russian texts need review by a native speaker. In particular, the Kazakh school name is a draft. **Update 2026-12-06:** the student has personally reviewed the English, Kazakh and Russian content and the reflection; an independent native-speaker review is still not performed and is not the same claim.
 3. **School name in English.** The confirmed Russian name is "Гимназия №86 имени Габита Мусрепова", but the English name is "School-Gymnasium No. 86 named after Gabit Musurepov" ("School-Gymnasium" vs "Gymnasium", "Musurepov" vs "Musrepov"). The English name is kept as provided because it also appears in FR-06 and AC-17. The student should confirm whether it should change to match the Russian name.
 4. **Name in Cyrillic.** The name is kept in Latin letters. If the student prefers a Cyrillic spelling for kk and ru body text, it must be confirmed. The page title must still contain "Rauan Tuken" (AC-04).
 5. **InfinityFree cookie and script (E14). Pending deployment check.** After the first deployment, check in DevTools whether the host adds a cookie or a JavaScript check. AC-16, NFR-06 and NFR-08 stay unchanged until this is actually verified.
-6. **Student ID in repository metadata (E2).** Check whether the repository name or `submission.json` must contain the student ID while the repository is public, and ask the supervisor.
+6. **Student ID in repository metadata (E2). Partially resolved 2026-12-06.** The student has explicitly approved including the Student ID and lecture group in `submission.json` as academic submission metadata (never on the website). This records the student's own consent, not a supervisor's confirmation that the course requires the field — that question (and whether the repository name needed the ID at all, which it already carries) remains unasked of the supervisor.
 7. **GitHub display name.** The GitHub profile shows a nickname instead of the real name. This is the student's choice; it may be worth changing for recruiters.
 8. **Exact ItDevGroup months.** Still open from T1 (Q2). (The default language, Q4, was confirmed as English in T3.)

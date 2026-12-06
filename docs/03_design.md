@@ -304,7 +304,7 @@ Mobile-first CSS. The navigation and motion tiers use different breakpoints (cor
 
 | Width | Layout |
 |---|---|
-| < 769 px (mobile, tested at 375 px) | Compact header (brand + menu button), language buttons in a row below; one column; hero photo above the text at 240 × 300 px; flat keyboard grid with 3 columns; vertical timeline on the left; project cards stacked; lite or static motion tier |
+| < 769 px (mobile, tested at 375 px) | Compact header (brand + menu button), language buttons centred in a row below (re-centred 2026-12-06, bug fix T9-MU02 — previously left-aligned; see `docs/04_testing.md` "T9 — post-deployment usability fixes"); one column; hero photo above the text at 240 × 300 px; flat keyboard grid with 3 columns; vertical timeline on the left; project cards stacked; lite or static motion tier |
 | 769–1199 px (tablet) | Compact one-row header (brand, languages, menu button); the nine nav links stay behind the menu button at this width too, so the longer kk/ru labels never wrap; two-column hero; keyboard flat with 4 columns; project cards in 2 columns |
 | ≥ 1200 px (desktop, checked at 1280 × 800) | One-row navigation with all nine links; two-column hero (text left, photo right, 300 × 375 px); tilted 3D keyboard with the description panel on the right; project cards in 3 columns |
 
@@ -408,6 +408,10 @@ skill-keyboard.js (always)                     keyboard3d/ (lazy chunk, Three.js
 | static (`prefers-reduced-motion`) | One still frame; selection is drawn instantly; no camera movement or keypress animation |
 
 Rendering stops completely while the stage is outside the viewport (`IntersectionObserver`) or the tab is hidden (`visibilitychange`), and after the scene settles in the lite and static tiers (AC-25). A lost WebGL context switches back to the HTML keyboard.
+
+### Mobile camera framing fix (T9, 2026-12-06)
+
+Below 769px (the same breakpoint `.kb3d__stage` already used in CSS), the camera originally zoomed into just the skill-key cluster rather than the whole board, and only solved its distance for the board's on-screen *width* — never its height. A genuine second-person manual usability report found this cropped parts of the keyboard on a phone and made the small on-screen keys hard to tap accurately (`docs/04_testing.md`, `T9-MU01`). The fix keeps the same resting view angle and camera model, but below 769px now frames the *entire* keyboard case by solving for the camera distance analytically from the case's full 3D bounding box against the container's actual aspect ratio, satisfying both the width and height constraints at once; a touch-only fallback in the pick function additionally selects the nearest skill key within a 26px tap radius when an exact raycast misses. Desktop/tablet framing (≥769px) is unchanged. This is a bug fix to the existing design, not a new design decision — the camera model, motion tiers, and every other row in the two tables above still apply unchanged.
 
 ### Visual redesign
 

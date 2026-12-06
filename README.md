@@ -17,7 +17,7 @@ Interactive, multilingual developer portfolio of **Rauan Tuken** (Information Sy
 | Live site (InfinityFree, HTTPS) | https://rauan-tuken.freedev.app/ |
 | GitHub profile | https://github.com/rauantuken06 |
 | Telegram profile | https://t.me/lololovich |
-| Repository | To be added after publication |
+| Repository | https://github.com/rauantuken06/tsis01-24B032069 |
 
 ## Scope
 

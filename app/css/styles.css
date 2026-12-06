@@ -307,6 +307,13 @@ main:focus { outline: none; }
       "lang  lang";
   }
   .no-js .site-nav { grid-area: nav; }
+
+  /* MU-02 usability fix: the language row used to sit left-aligned under the
+     brand, which read as off-centre and left extra air below it. Centring it
+     and trimming the row gap keeps the same buttons, labels and touch
+     targets, just better placed. */
+  .site-header__inner { row-gap: 0.3rem; }
+  .lang-switch { justify-content: center; gap: 0.5rem; }
 }
 
 /* Menu button and drop-down panel (JS) below the full-navigation width. */
