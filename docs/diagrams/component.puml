@@ -6,13 +6,13 @@ title Rauan Tuken — Developer Portfolio\nComponent diagram (draft v0.3, WebGL 
 skinparam shadowing false
 skinparam componentStyle rectangle
 
-cloud "InfinityFree\nstatic HTTPS hosting\n(contents of dist/)" as Host
-[Vite 8.4.1 build (development only)\nsrc/ -> dist/, hashed files,\nlazy 3D chunk] as Build
+cloud "InfinityFree\nstatic HTTPS hosting\n(contents of src/)" as Host
+[Vite 8.4.1 build (development only)\napp/ -> src/, hashed files,\nlazy 3D chunk] as Build
 cloud "GitHub / Telegram / Vercel\n(external links only)" as External
 
 node "Visitor's browser" {
 
-  package "Page structure: src/index.html (English default, no-js fallback)" as Page {
+  package "Page structure: app/index.html (English default, no-js fallback)" as Page {
     [Header\nnav: 9 anchor links + menu button\nlanguage selector:\nlang-en / lang-kk / lang-ru] as Header
     [Background canvas\n(aria-hidden)] as Canvas
 
@@ -31,12 +31,12 @@ node "Visitor's browser" {
     [Footer] as Footer
   }
 
-  [src/css/styles.css\ntokens, layout, HTML keyboard fallback,\nmotion tiers, no-js styles] as CSS
-  [src/assets/fonts/geologica-var.woff2\nSIL OFL, self-hosted] as Font
-  [src/assets/projects/training-run-monitor.webp\nproject preview] as Preview
-  [src/assets/profile-photo-480.webp + -720.webp\nresponsive srcset, 29.8 / 47.2 KB] as Photo
+  [app/css/styles.css\ntokens, layout, HTML keyboard fallback,\nmotion tiers, no-js styles] as CSS
+  [app/assets/fonts/geologica-var.woff2\nSIL OFL, self-hosted] as Font
+  [app/assets/projects/training-run-monitor.webp\nproject preview] as Preview
+  [app/assets/profile-photo-480.webp + -720.webp\nresponsive srcset, 29.8 / 47.2 KB] as Photo
 
-  package "src/js (ES modules, bundled by Vite)" {
+  package "app/js (ES modules, bundled by Vite)" {
     [main.js\nbootstrap + error isolation] as MainJs
     [i18n.js\nLanguageController] as I18n
     [translations.js\nen / kk / ru dictionary] as Dict
@@ -66,7 +66,7 @@ Page ..> MainJs : script type=module
 S_intro ..> Photo : img (alt in 3 languages)
 S_projects ..> Preview : img (alt in 3 languages)
 CSS ..> Font : @font-face
-Build ..> Host : upload dist/ contents
+Build ..> Host : upload src/ contents
 
 MainJs --> I18n : start first
 MainJs --> Motion

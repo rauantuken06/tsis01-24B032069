@@ -80,7 +80,7 @@ Language buttons show the language name in that language, so the visible text do
 | Photo `alt` | Rauan Tuken түнгі қала көшесіндегі фотосы | Фото Rauan Tuken на городской улице ночью | Photo of Rauan Tuken on a city street at night |
 | Link | GitHub профилін ашу → `https://github.com/rauantuken06` | Открыть профиль GitHub → same URL | View GitHub profile → same URL |
 
-The `alt` text was checked against `src/assets/profile-photo-480.webp` / `profile-photo-720.webp` (a photo of the student on a city street at night) and matches it.
+The `alt` text was checked against `app/assets/profile-photo-480.webp` / `profile-photo-720.webp` (a photo of the student on a city street at night) and matches it.
 
 ### Section `education`
 
@@ -226,7 +226,7 @@ The description, status and all four stats were checked directly against the pub
 
 The demo URL is taken from the "homepage" field of the public GitHub repository.
 
-The preview image (`src/assets/projects/training-run-monitor.webp`, 960 × 286 px) is a crop of the loss chart from `docs/qa/screenshots/dark/1280-run-01-normal.jpg` in the student's own public Training-Run-Monitor repository. It shows only synthetic training-run data (no personal data). Alyp-Satu and ai-word-helper have no screenshots in their repositories, so their cards use a typography-based composition instead of an image. Soup Multi-LoRA has no screenshot either; its card uses a small inline SVG (no new image file) illustrating one frozen base model shared by several LoRA adapters, which is drawn from the architecture described in the repository, not a reproduction of any file in it.
+The preview image (`app/assets/projects/training-run-monitor.webp`, 960 × 286 px) is a crop of the loss chart from `docs/qa/screenshots/dark/1280-run-01-normal.jpg` in the student's own public Training-Run-Monitor repository. It shows only synthetic training-run data (no personal data). Alyp-Satu and ai-word-helper have no screenshots in their repositories, so their cards use a typography-based composition instead of an image. Soup Multi-LoRA has no screenshot either; its card uses a small inline SVG (no new image file) illustrating one frozen base model shared by several LoRA adapters, which is drawn from the architecture described in the repository, not a reproduction of any file in it.
 
 The word "innovative" from the student's notes is not used on the website. It is a subjective claim, and the factual description is enough.
 
@@ -256,7 +256,7 @@ The full privacy statement text is in [Privacy statement](#privacy-statement-kk-
 | Learning portfolio list | Provided by the student, 2026-12-01 | Rauan Tuken | Shown as learning topics only. |
 | Project descriptions | Provided by the student, 2026-12-01; Soup Multi-LoRA description and metrics verified against the public repository, 2026-12-06 | Rauan Tuken | Shortened; subjective words removed. |
 | English wording, Kazakh and Russian translations | Drafted with an AI assistant (Claude) from the student's facts | Rauan Tuken (final text) | Needs native-speaker review before release. The AI exchange is recorded in `ai/`. |
-| Profile photo (`src/assets/profile-photo-480.webp`, `profile-photo-720.webp`) | Student's own original photo | Rauan Tuken (copyright owner) | The student owns the copyright and permits public use. See LICENSES.md. |
+| Profile photo (`app/assets/profile-photo-480.webp`, `profile-photo-720.webp`) | Student's own original photo | Rauan Tuken (copyright owner) | The student owns the copyright and permits public use. See LICENSES.md. |
 | Training-Run-Monitor demo | Student's own project, hosted on Vercel | Rauan Tuken | External link only; nothing from it is embedded in the portfolio. |
 | Project and company names, game titles, technology names, OLX, GitHub | Names only (nominative use) | Their respective owners | No logos, screenshots or other third-party images are used. |
 
@@ -276,7 +276,7 @@ The full privacy statement text is in [Privacy statement](#privacy-statement-kk-
 | Interests and career plans | Public | Website | Confirmed by the student. |
 | GitHub profile URL | Public | Website | One of the two contact methods. |
 | Telegram profile URL (`https://t.me/lololovich`) | Public | Website (contact section) | Added 2026-12-06 with the student's explicit approval to publish it; the other of the two contact methods. No widget, bot token or chat data is embedded — it is a plain external link, like the GitHub one. |
-| Profile photo (`src/assets/profile-photo-480.webp`, `profile-photo-720.webp`) | Public | Website (intro) | Student owns the copyright and permits public use. Files checked: no EXIF, GPS or other metadata. |
+| Profile photo (`app/assets/profile-photo-480.webp`, `profile-photo-720.webp`) | Public | Website (intro) | Student owns the copyright and permits public use. Files checked: no EXIF, GPS or other metadata. |
 | Student ID | Private — submission metadata only | `submission.json` / LMS only, never on the website | Personal identifier. |
 | Lecture time and group | Private — submission metadata only | Submission only, never on the website | Allows a person to be located in time and place. |
 | Personal email address | Private | Nowhere public | Spam and phishing risk. |
@@ -374,7 +374,7 @@ If the host adds a cookie or script (risk E14), this statement must be updated b
 | Default language | English, confirmed by student | T3 follow-up, 2026-12-01 |
 | Kazakh translations | Draft, not reviewed | Native-speaker review needed |
 | Russian translations | Draft, not reviewed | Native-speaker review needed |
-| Profile photo | Replaced 2026-12-05 with a new photo (a full-length shot on a city street at night) delivered as two responsive WebP files: `src/assets/profile-photo-480.webp` (480 × 600 px, 30,486 bytes) and `profile-photo-720.webp` (720 × 900 px, 48,352 bytes). `srcset`/`sizes` makes the browser load only the one matching the viewport and pixel density. Both files checked: no EXIF, XMP or ICC data. The original source image was never committed. The earlier single-size `profile-photo.webp` (head-and-shoulders portrait, plain background) is removed and no longer referenced | Alt text matches the new photo (city street at night) |
+| Profile photo | Replaced 2026-12-05 with a new photo (a full-length shot on a city street at night) delivered as two responsive WebP files: `app/assets/profile-photo-480.webp` (480 × 600 px, 30,486 bytes) and `profile-photo-720.webp` (720 × 900 px, 48,352 bytes). `srcset`/`sizes` makes the browser load only the one matching the viewport and pixel density. Both files checked: no EXIF, XMP or ICC data. The original source image was never committed. The earlier single-size `profile-photo.webp` (head-and-shoulders portrait, plain background) is removed and no longer referenced | Alt text matches the new photo (city street at night) |
 | Privacy statement | Draft | Re-check after first deployment (E14) |
 | Website implementation and tests | First version implemented in T4 (2026-12-01); WebGL redesign implemented 2026-12-02. Smoke and browser checks only; the full test log is pending | `docs/evidence/`, `ai/exchange-04.md`, `ai/exchange-05.md` |
 

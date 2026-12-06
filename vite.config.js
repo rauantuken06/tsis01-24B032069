@@ -1,14 +1,16 @@
-// Vite builds the static site from src/ into dist/ (upload the contents of
-// dist/ to InfinityFree htdocs). Relative base keeps every URL relative.
+// Vite builds the static site from the editable source in app/ into src/,
+// which is the production output required by the TSIS Submission Guide to
+// be the exact website uploaded to InfinityFree htdocs. Relative base keeps
+// every URL relative, so the result works from any subfolder too.
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  root: 'src',
+  root: 'app',
   base: './',
-  // Files in src/public/ are copied unchanged (licence texts for the font and Three.js).
+  // Files in app/public/ are copied unchanged (licence texts for the font and Three.js).
   publicDir: 'public',
   build: {
-    outDir: '../dist',
+    outDir: '../src',
     emptyOutDir: true,
     target: 'es2020',
     // Every asset becomes its own hashed file (no data: URLs), so the

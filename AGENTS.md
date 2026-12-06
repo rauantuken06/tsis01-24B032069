@@ -3,7 +3,7 @@
 ## Scope
 
 - Project: Rauan Tuken — Interactive Developer Portfolio (Software Engineering TSIS #01).
-- The website is a static single page in `src/` (semantic HTML5, CSS3, vanilla JavaScript ES modules). Since the WebGL redesign (2026-12-02) Vite builds it into static files in `dist/`, and the skill keyboard is rendered with Three.js in a lazily loaded chunk. It is hosted on InfinityFree over HTTPS.
+- The website is a static single page, written as semantic HTML5, CSS3 and vanilla JavaScript ES modules in `app/` (the editable source; Vite's project root). Since the Task 08 deployment-prep restructuring (2026-12-06), Vite builds `app/` into `src/`, which is now the tracked, committed production output — the exact static website uploaded to InfinityFree `htdocs`, per the TSIS Submission Guide. The skill keyboard is rendered with Three.js in a lazily loaded chunk. The site is hosted on InfinityFree over HTTPS.
 - Sources of truth — read before changing anything:
   - `docs/01_requirements.md` and `docs/requirements.csv`: requirements baseline v0.3 (10 FR, 8 NFR, 10 US, 26 AC).
   - `docs/02_content_privacy.md`: the only allowed website text (kk, ru, en) and the privacy rules.
@@ -20,25 +20,25 @@ npm ci
 # Development server with hot reload: http://127.0.0.1:5173/
 npm run dev
 
-# Production build into dist/, then preview it: http://127.0.0.1:4173/
+# Production build into src/ (tracked, committed), then preview it: http://127.0.0.1:4173/
 npm run build
 npm run preview
 
 # Syntax check of the JavaScript modules
-for f in src/js/*.js src/js/keyboard3d/*.js; do node --check "$f"; done
+for f in app/js/*.js app/js/keyboard3d/*.js; do node --check "$f"; done
 ```
 
-`src/` can no longer be served directly with `python -m http.server`, because the 3D chunk imports `three` by package name. Deploy by uploading the **contents** of `dist/` (not `src/`) to InfinityFree `htdocs`. `dist/` and `node_modules/` are not committed.
+`app/` can no longer be served directly with `python -m http.server`, because the 3D chunk imports `three` by package name. Deploy by uploading the **contents** of `src/` (the production build; not `app/`, the editable source) to InfinityFree `htdocs`. `node_modules/` is not committed; `src/` **is** committed on purpose, since the TSIS Submission Guide requires it to be the exact uploaded website.
 
 ## Conventions
 
-- **Content:** every visible string must exist in `docs/02_content_privacy.md`. Add new text there first (kk, ru, en), then to `src/js/translations.js`. Never invent personal facts, dates, skills, levels or results.
-- **Translations:** one dictionary in `src/js/translations.js` with identical keys for `en`, `kk` and `ru`. The English text in `src/index.html` must match the `en` entries exactly. Translatable elements use `data-i18n="key"`; attributes use `data-i18n-attr="attr:key"`. Only leaf elements get `data-i18n`.
+- **Content:** every visible string must exist in `docs/02_content_privacy.md`. Add new text there first (kk, ru, en), then to `app/js/translations.js`. Never invent personal facts, dates, skills, levels or results.
+- **Translations:** one dictionary in `app/js/translations.js` with identical keys for `en`, `kk` and `ru`. The English text in `app/index.html` must match the `en` entries exactly. Translatable elements use `data-i18n="key"`; attributes use `data-i18n-attr="attr:key"`. Only leaf elements get `data-i18n`.
 - **Grading markers (never rename or remove):** `data-testid="lang-kk"`, `data-testid="lang-ru"`, `data-testid="lang-en"`; exactly one element for each `data-section` value: `intro`, `education`, `subjects`, `experience`, `activities`, `projects`, `plans`, `contact`, `privacy`.
 - **Progressive enhancement:** all essential content is in the HTML (English). `html.no-js` must show the complete page. Each JS module starts inside its own `try/catch` in `main.js`.
 - **Motion:** use the levels `motion-full`, `motion-lite`, `motion-static` on `<html>`. Animate only `transform` and `opacity` (decorative elements only). No animation may hide essential content. Respect `prefers-reduced-motion`.
-- **3D keyboard:** the HTML keys in `skill-keyboard.js` are the source of truth; `src/js/keyboard3d/` only draws and reports picks. Keep the canvas `aria-hidden`, keep all keyboard and screen-reader access on the HTML keys, keep the limits (pixel ratio ≤ 2 / 1.5, 256 px per keycap texture cell, ≤ 60 draw calls) and the pausing off-screen and in hidden tabs. Any failure must remove the stage and leave the HTML keyboard (AC-24).
-- **Storage:** only `localStorage` key `portfolio.lang`, always through `src/js/storage.js`.
+- **3D keyboard:** the HTML keys in `skill-keyboard.js` are the source of truth; `app/js/keyboard3d/` only draws and reports picks. Keep the canvas `aria-hidden`, keep all keyboard and screen-reader access on the HTML keys, keep the limits (pixel ratio ≤ 2 / 1.5, 256 px per keycap texture cell, ≤ 60 draw calls) and the pausing off-screen and in hidden tabs. Any failure must remove the stage and leave the HTML keyboard (AC-24).
+- **Storage:** only `localStorage` key `portfolio.lang`, always through `app/js/storage.js`.
 - **Accessibility:** real `<button>`/`<a>` elements, visible focus (`3px` cyan outline), touch targets ≥ 44 px, contrast ≥ 4.5:1 (use `#A78BFA` for violet text and dark text on violet fills), meaningful `alt` text in three languages.
 - **Paths and URLs:** local paths are relative (`css/`, `js/`, `assets/`); external links use `https://`, `target="_blank"` and `rel="noopener noreferrer"`.
 - **Assets:** register every new asset in `LICENSES.md` before using it. Third-party code, fonts and icons only with a verified licence, stored locally or bundled (never from a CDN at runtime). Logos only after their trademark terms are checked; screenshots only of the student's own projects.

@@ -423,14 +423,16 @@ Rendering stops completely while the stage is outside the viewport (`Intersectio
 
 ```text
 package.json, package-lock.json, .npmrc     three 0.187.0 (runtime), vite 8.4.1 (build only), exact versions
-vite.config.js                              root src/, relative base ./, output dist/
-src/js/keyboard3d/                          index.js, geometry.js, layout.js, icons.js (lazy chunk)
-src/assets/icons/                           4 logos + 7 original symbols (SVG, bundled into the chunk)
-src/assets/fonts/geologica-var.woff2        display font; licence text in src/public/licenses/
-src/assets/projects/training-run-monitor.webp   project preview (10,588 bytes)
+vite.config.js                              root app/, relative base ./, output src/ (Task 08, 2026-12-06 — see below)
+app/js/keyboard3d/                          index.js, geometry.js, layout.js, icons.js (lazy chunk)
+app/assets/icons/                           4 logos + 7 original symbols (SVG, bundled into the chunk)
+app/assets/fonts/geologica-var.woff2        display font; licence text in app/public/licenses/
+app/assets/projects/training-run-monitor.webp   project preview (10,588 bytes)
 ```
 
-Development: `npm ci`, then `npm run dev`. Production: `npm run build`, then upload the **contents** of `dist/` to InfinityFree `htdocs` (all URLs are relative).
+Development: `npm ci`, then `npm run dev`. Production: `npm run build`, then upload the **contents** of `src/` to InfinityFree `htdocs` (all URLs are relative).
+
+**Task 08 (2026-12-06):** the TSIS Submission Guide requires `src/` in the repository to be the exact website uploaded to `htdocs`, not development source. The editable source (everything described above as `src/js/...`, `src/assets/...` etc. in the T3-era text of this document) was moved to `app/`; `vite.config.js` now has `root: 'app'` and `build.outDir: '../src'`, so `npm run build` writes the production files straight into the tracked `src/` directory. No HTML, CSS or JavaScript behaviour changed — see `docs/06_deployment.md` for the full restructuring record and regression results.
 
 ### Measured performance (production build, 2026-12-02)
 
@@ -460,7 +462,7 @@ Development: `npm ci`, then `npm run dev`. Production: `npm run build`, then upl
 | **AD-06** | **`localStorage` with a safe wrapper** for the language only | (a) cookie; (b) no persistence; (c) URL parameter `?lang=kk` | No cookie (AC-16); simple; fully disclosed in the privacy statement. The wrapper handles blocked storage. | The choice is per browser and device. Shared links do not carry the language. |
 | **AD-07** | **Keyboard shows confirmed technologies with source-based descriptions, no skill levels** | (a) skill bars or percentages; (b) a long list of tools | Avoids fabricated claims (E8); every key can be traced to a KBTU course or the ItDevGroup role. | Less "impressive" than ratings; descriptions are short and similar for keys from the same course. |
 | **AD-08** | **WebGL keyboard with Three.js** (`three@0.187.0`), procedural geometry, loaded lazily; the HTML keyboard stays the source of truth | (a) keep CSS 3D (AD-01); (b) hand-written native WebGL; (c) Three.js with a ready-made glTF model; (d) React Three Fiber / Spline | Only real WebGL gives lighting, soft shadows, sculpted keycaps and a free camera at the quality the student asked for. Three.js is far less code than (b) and is tree-shaken by Vite. Procedural geometry (no model file) keeps the asset original and small, unlike (c). (d) would need React, which NFR-07 still excludes. | About 590 KB of JavaScript (about 150 KB gzip) for the 3D chunk; GPU and battery cost while visible; keys are pixels, so a second (HTML) keyboard is required for accessibility, translation and tests; software-rendered or old devices may be slow (mitigated by tiers and fallbacks). |
-| **AD-09** | **Vite build** (`vite@8.4.1`, build only) producing plain static files in `dist/` | (a) no build step with a vendored `three.module.min.js` and an import map; (b) webpack or Rollup directly | Exact versions with a lockfile, tree-shaking, hashed file names and one lazily loaded chunk; the output is still static files for InfinityFree. | A build step and `node_modules/` for development; the source can no longer be served directly with `python -m http.server` (bare `three` imports need Vite). |
+| **AD-09** | **Vite build** (`vite@8.4.1`, build only) producing plain static files in `src/` (the committed production output since Task 08; originally `dist/`, not committed, before the TSIS Submission Guide's `src/`-is-the-website requirement was addressed) | (a) no build step with a vendored `three.module.min.js` and an import map; (b) webpack or Rollup directly | Exact versions with a lockfile, tree-shaking, hashed file names and one lazily loaded chunk; the output is still static files for InfinityFree. | A build step and `node_modules/` for development; the source (now in `app/`) can no longer be served directly with `python -m http.server` (bare `three` imports need Vite). |
 | **AD-10** | **Logos only where the licence or trademark terms were verified** (Angular, Android robot, React, Django); original symbols for the other seven keys | (a) all eleven logos from an icon set; (b) text labels on keycaps | Simple Icons is CC0 as a collection, but individual logos keep their owners' terms. PostgreSQL forbids showing its logo next to other logos; Oracle reserves the Java logo; no terms were found for C++, Wireshark, Metasploit and DRF; Sguil has no logo. | Seven keys use original symbols that are less instantly recognisable than official logos; credits and the exact Android attribution are shown in the footer. |
 
 ### Why CSS-based 3D instead of a full WebGL framework (T3 reasoning, superseded by AD-08)

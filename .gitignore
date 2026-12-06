@@ -1,11 +1,16 @@
 # Dependencies (restored with `npm ci` from package-lock.json)
 node_modules/
 
-# Production build output (upload the contents of dist/ to InfinityFree htdocs)
-dist/
+# src/ is the production build output (npm run build) and is committed on
+# purpose, per the TSIS Submission Guide: it must be the exact website
+# uploaded to InfinityFree htdocs. It is not listed here.
 
-# Local tooling
+# Local tooling / temporary build artifacts
 .vite/
 *.log
 .DS_Store
 Thumbs.db
+
+# Deployment ZIP archive (generated from src/ for uploading to InfinityFree;
+# not source, not the tracked production directory, not committed)
+deploy/
