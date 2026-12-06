@@ -113,6 +113,21 @@ To tell a ZIP-metadata difference (e.g. a re-run of `scripts/make-deploy-zip.ps1
 
 **Conclusion:** the archive's website *content* is still byte-for-byte identical to `src/`; only the ZIP container's own metadata (most likely each entry's embedded build timestamp, which the script sets to the current time on every run) changed since the hash above was recorded. The archive does not need to be rebuilt before upload on this basis. If it is rebuilt again before the final upload, re-run this same per-file comparison rather than trusting the whole-file hash alone, since that hash is not reproducible across separate runs of the script even with unchanged content.
 
+### T9 redeployment and live-asset verification (2026-12-06)
+
+After the T9 mobile-usability fixes (`docs/04_testing.md`, "T9 — post-deployment usability fixes"), the student rebuilt `src/` (`npm run build`) and regenerated `deploy/portfolio-site.zip`, then uploaded it to InfinityFree and reports personally confirming the mobile 3D keyboard and header fixes work on the live site — the student's own direct statement, not an independent second-person retest or a supervisor check.
+
+Independently, the live site's served files were fetched through headless Chrome (plain `curl` cannot pass InfinityFree's mandatory JavaScript/cookie interstitial — see "Hosting security system" below) and compared byte-for-byte by SHA-256 against the local `src/` directory:
+
+| File | Live SHA-256 (first 16 hex chars shown) | Match to local `src/` |
+|---|---|---|
+| `/index.html` | `b5409856f8e595d2…` | Yes |
+| `/assets/index-CPKaSrsS.js` | `e58f8f115d624851…` | Yes |
+| `/assets/index-B_Rr8ARV.css` | `19aaaddbc4d7055b…` | Yes |
+| `/assets/keyboard3d-Apncxv_D.js` (lazy chunk) | `a27e038405c9b73a…` | Yes |
+
+All four matched exactly, confirming the live site now serves this exact T9-fixed build. This `app/`/`src/` state is captured in commit `b383f33` ("fix: improve mobile keyboard and header after user testing", 2026-12-06) — whichever commit the `v1.0` tag lands on must be `b383f33` or a later commit that still includes these files, or the tag will not match what is actually live.
+
 ## Hosting platforms (all must use HTTPS)
 
 - **InfinityFree** (free static hosting). **Live, over HTTPS**, confirmed with a valid certificate (see below).
