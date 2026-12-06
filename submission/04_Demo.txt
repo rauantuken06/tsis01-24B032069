@@ -1,4 +1,12 @@
-URL: https://
-Commit: v1.0
-Test credentials: see submission form / not required
+URL: https://rauan-tuken.freedev.app/
+Commit: 552d19e (last commit touching src/app; matches the deployed site content byte-for-byte). The v1.0 tag has not been created yet - see docs/06_deployment.md and docs/08_checkpoints.md for the remaining pre-tag checklist.
+Test credentials: not required (static site, no authentication, no backend)
+Test summary (docs/tests.csv, unedited): 41 total test records, 37 successful, 100% requirements coverage. Of the 4 failed records: 0 application-level defects, 2 hosting-related limitations, 2 historical repository privacy observations. Not every requirement passed, and the privacy observation below is not eliminated, only prevented from growing further.
+
 Known limitations:
+- [Hosting-related limitation, not an application defect] InfinityFree's mandatory browser-security check (JavaScript + cookie challenge) blocks a visitor's first page load if JavaScript cannot run, so a genuinely fresh no-JS visit does not reach this project's own no-JS fallback content (docs/tests.csv T8-AC22).
+- [Hosting-related limitation, not an application defect] The same check sets one cookie ("__test") beyond this project's own code, which sets 0 cookies of its own (docs/tests.csv T8-NFR06).
+- [Historical repository privacy observation, not eliminated] Every commit before 2026-12-06 still carries the student's real university email in its Git author/committer metadata; not rewritten, since that would need a destructive history rewrite and force-push (docs/tests.csv T6-NFR06/T7-NFR06).
+- Lighthouse scores (mobile 98-99, desktop 100) are emulated/simulated-throttling runs against the live URL from a development machine, not a real mobile device.
+- Only Google Chrome was available for testing; Firefox, Edge, Safari and real mobile devices were not tested.
+- The Kazakh and Russian text has not had a native-speaker review.

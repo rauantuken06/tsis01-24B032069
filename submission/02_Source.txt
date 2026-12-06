@@ -1,2 +1,2 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/rauantuken06/tsis01-24B032069
+Vibe platform project: N/A - developed locally with Claude Code (CLI and VS Code extension), not a hosted vibe-coding platform. No separate hosted project URL exists; see submission.json "vibe_platform".

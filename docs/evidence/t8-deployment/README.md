@@ -4,7 +4,7 @@
 
 ## Contents
 
-- `puppeteer-results.json` — 19 automated checks against the live URL: HTTPS/certificate, 9 sections, language switching (en/kk/ru), console errors, failed requests, mobile layout and menu, the WebGL skill keyboard and a real click interaction, the HTML-keyboard WebGL-failure fallback, reduced motion, and a cookie listing after a normal visit. **19/19 passed.**
+- `puppeteer-results.json` — 19 automated checks against the live URL: HTTPS/certificate, 9 sections, language switching (en/kk/ru), console errors, failed requests, mobile layout and menu, the WebGL skill keyboard and a real click interaction, the HTML-keyboard WebGL-failure fallback, reduced motion, and a cookie listing after a normal visit. **19/19 report `pass: true` in this raw file — but one of the 19, `no-js-real-browser`, is the invalid cookie-reuse test described in the Honesty note below; its corrected replacement is `fresh-nojs-source.html`/`screenshots/fresh-nojs-live.png`, and that corrected result is a FAIL (`T8-AC22` in `docs/tests.csv`), not the PASS this file alone would suggest.**
 - `all-requests.json` — every network request Chrome made loading the live homepage (desktop viewport), with status codes.
 - `fresh-nojs-source.html` — the exact raw HTML served to a **genuinely fresh** browser context (no cookies, no prior visit) with JavaScript disabled: InfinityFree's own `aes.js`/`__test`-cookie challenge page, not this site's own no-JS fallback. See `screenshots/fresh-nojs-live.png` for the rendered result and `../../06_deployment.md`'s "Hosting security system" section for the full analysis.
 - `screenshots/`:

@@ -1,11 +1,11 @@
 {
   "student_id": "",
-  "full_name": "",
+  "full_name": "Rauan Tuken",
   "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "site_url": "https://rauan-tuken.freedev.app/",
+  "repo_url": "https://github.com/rauantuken06/tsis01-24B032069",
   "release_tag": "v1.0",
-  "vibe_platform": "",
+  "vibe_platform": "Claude Code (local CLI / VS Code extension)",
   "vibe_project_url": "",
   "languages": [
     "kk",
@@ -13,5 +13,13 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Test summary (docs/tests.csv, unedited): 41 total test records, 37 successful, 100% requirements coverage (34/34 AC-##/NFR-## IDs). Of the 4 failed records: 0 application-level defects, 2 hosting-related limitations, 2 historical repository privacy observations. Neither category means every requirement passed or that the privacy risk below has been eliminated.",
+    "[Hosting-related limitation, not an application defect] InfinityFree's mandatory free-tier browser-security check (JavaScript + cookie challenge, '__test' cookie, '?i=1' redirect) blocks a visitor's very first page load if their browser cannot run JavaScript, so a genuinely fresh no-JS visitor does not reach this site's own no-JS fallback content (see docs/06_deployment.md, 'Hosting security system'; docs/tests.csv T8-AC22).",
+    "[Hosting-related limitation, not an application defect] The same host-level check sets one cookie ('__test') that this project's own code does not set and cannot prevent on this hosting tier (docs/tests.csv T8-NFR06).",
+    "[Historical repository privacy observation, not eliminated] Every Git commit before 2026-12-06 still carries the student's real university email as author/committer, from before the GitHub no-reply email setting was applied; not rewritten, since that would require a destructive history rewrite and force-push (docs/04_testing.md Security review; docs/tests.csv T6-NFR06/T7-NFR06).",
+    "Lighthouse Performance/Accessibility scores (mobile 98-99, desktop 100) are emulated, simulated-throttling runs from a development machine against the live URL, not a measurement from a real mid-tier phone on a real mobile network.",
+    "Cross-browser testing covered Chrome only; Firefox, Edge, Safari (desktop and iOS) and real Android devices were not tested in this environment.",
+    "The Kazakh and Russian text has not had a native-speaker review."
+  ]
 }
