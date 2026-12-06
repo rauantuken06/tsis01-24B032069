@@ -2,7 +2,7 @@
 
 Interactive, multilingual developer portfolio of **Rauan Tuken** (Information Systems student at KBTU). Static single page built with semantic HTML5, CSS3 and vanilla JavaScript (ES modules), with a WebGL skill keyboard rendered by Three.js. Vite bundles everything into plain static files. No backend, database, authentication, analytics, UI framework or runtime CDN.
 
-**Status:** first usable version (T4, 2026-12-01) and WebGL visual redesign (2026-12-02). Not deployed yet. Automated browser checks were run locally (see `ai/exchange-05.md`); Lighthouse performance on real hardware, native-speaker review and supervisor review are still pending.
+**Status:** first usable version (T4, 2026-12-01), WebGL visual redesign (2026-12-02), and deployed to InfinityFree (2026-12-06) at https://rauan-tuken.freedev.app/. Automated browser checks were run both locally and against the live URL (see `docs/04_testing.md`, `docs/06_deployment.md`); Lighthouse performance on real hardware, native-speaker review, supervisor review and the `v1.0` tag are still pending. The live host's own mandatory browser-security check affects fresh no-JavaScript visits and sets one cookie beyond this project's own code — see `docs/06_deployment.md`, "Hosting security system."
 
 ## Student
 
@@ -14,7 +14,7 @@ Interactive, multilingual developer portfolio of **Rauan Tuken** (Information Sy
 
 | Item | URL |
 |---|---|
-| Live site (InfinityFree, HTTPS) | Not deployed yet |
+| Live site (InfinityFree, HTTPS) | https://rauan-tuken.freedev.app/ |
 | GitHub profile | https://github.com/rauantuken06 |
 | Telegram profile | https://t.me/lololovich |
 | Repository | To be added after publication |

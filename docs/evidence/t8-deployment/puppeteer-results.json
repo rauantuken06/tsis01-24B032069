@@ -1,0 +1,97 @@
+[
+  {
+    "id": "https-cert-ok",
+    "pass": true,
+    "detail": "final status 200, finalUrl=https://rauan-tuken.freedev.app/?i=1, securityDetails={\"protocol\":\"TLS 1.3\",\"issuer\":\"ZeroSSL ECC DV SSL CA 2\",\"validTo\":1801612799}"
+  },
+  {
+    "id": "sections-9",
+    "pass": true,
+    "detail": "title=Rauan Tuken — Developer Portfolio, sections=[\"intro\",\"education\",\"subjects\",\"experience\",\"activities\",\"projects\",\"plans\",\"contact\",\"privacy\"]"
+  },
+  {
+    "id": "js-ran",
+    "pass": true,
+    "detail": "html class=js motion-full motion-ok"
+  },
+  {
+    "id": "cookies-after-js-visit",
+    "pass": true,
+    "detail": "cookies: [{\"name\":\"__test\",\"domain\":\"rauan-tuken.freedev.app\",\"expires\":1796565579.153781}]"
+  },
+  {
+    "id": "console-errors",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "failed-requests",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "id": "total-requests",
+    "pass": true,
+    "detail": "count=8"
+  },
+  {
+    "id": "lang-ru",
+    "pass": true,
+    "detail": "lang=ru, title=Rauan Tuken — портфолио разработчика"
+  },
+  {
+    "id": "lang-kk",
+    "pass": true,
+    "detail": "lang=kk, title=Rauan Tuken — әзірлеуші портфолиосы"
+  },
+  {
+    "id": "lang-en",
+    "pass": true,
+    "detail": "lang=en, title=Rauan Tuken — Developer Portfolio"
+  },
+  {
+    "id": "mobile-no-overflow",
+    "pass": true,
+    "detail": "scrollWidth=375"
+  },
+  {
+    "id": "mobile-menu",
+    "pass": true,
+    "detail": "aria-expanded=true"
+  },
+  {
+    "id": "skill-keys-11",
+    "pass": true,
+    "detail": "key count=11"
+  },
+  {
+    "id": "webgl-canvas-present",
+    "pass": true,
+    "detail": "{\"w\":1280,\"h\":1400}"
+  },
+  {
+    "id": "keyboard-click-works",
+    "pass": true,
+    "detail": "pressed key text=C++"
+  },
+  {
+    "id": "reduced-motion-static",
+    "pass": true,
+    "detail": "class=js motion-static"
+  },
+  {
+    "id": "webgl-fallback-keys-present",
+    "pass": true,
+    "detail": "key count=11"
+  },
+  {
+    "id": "webgl-fallback-no-empty-canvas",
+    "pass": true,
+    "detail": "canvas removed on failure: true"
+  },
+  {
+    "id": "no-js-real-browser",
+    "pass": true,
+    "detail": "status=200, hit host JS-challenge page: false, body preview: Skip to main content\nRT\nRauan Tuken\nAbout\nEducation\nSubjects\nExperience\nInterests\nProjects\nPlans\nContact\nPrivacy\nENG\nҚАЗ\nРУС\n\n// 01\n\nRauan\nTuken\n\nInformation Systems student at KBTU.\n\nCurrently a Back"
+  }
+]

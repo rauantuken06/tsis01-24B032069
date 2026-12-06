@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://rauan-tuken.freedev.app/",
+    "status": 200
+  },
+  {
+    "url": "https://rauan-tuken.freedev.app/aes.js",
+    "status": 200
+  },
+  {
+    "url": "https://rauan-tuken.freedev.app/?i=1",
+    "status": 200
+  },
+  {
+    "url": "https://rauan-tuken.freedev.app/assets/index-BRORo_tS.css",
+    "status": 200
+  },
+  {
+    "url": "https://rauan-tuken.freedev.app/assets/index-CJiJsPKJ.js",
+    "status": 200
+  },
+  {
+    "url": "https://rauan-tuken.freedev.app/assets/profile-photo-480-DQc5MibX.webp",
+    "status": 200
+  },
+  {
+    "url": "https://rauan-tuken.freedev.app/assets/geologica-var-clael5ad.woff2",
+    "status": 200
+  },
+  {
+    "url": "https://rauan-tuken.freedev.app/assets/favicon-BlC00Z0j.svg",
+    "status": 200
+  }
+]
